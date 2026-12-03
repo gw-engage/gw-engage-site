@@ -30,7 +30,7 @@
           { title: "Company", links: [{ label: "About", href: "about.html" }, { label: "FAQ", href: "about.html#faq" }, { label: "Start a conversation", href: "contact.html" }] }
         ],
         legal: "© 2026 gw | engage",
-        legalLinks: [{ label: "Privacy", href: "#" }]
+        legalLinks: [{ label: "Privacy notice", href: "privacy.html" }, { label: "Your privacy choices", href: "privacy.html#choices" }]
       }));
   }
 
@@ -382,6 +382,7 @@
         hint: "A few lines is plenty. What's the issue, who do you need to reach, and by when?", value: values.message, onChange: field("message") }),
       status === "failed" ? h(G.Callout, { tone: "warning", title: "Your message didn't go through", className: "full" },
         failure + " Your entries are still here, so you can try again.") : null,
+      h("p", { className: "form-note full" }, "We'll use what you send to reply to you, and to send the briefing if you ask for it. See our ", h("a", { href: "privacy.html" }, "privacy notice"), "."),
       h("div", { className: "form-actions" },
         h(G.Button, { type: "submit", icon: status === "sending" ? null : "arrow-right", disabled: status === "sending" },
           status === "sending" ? "Sending…" : "Send")));

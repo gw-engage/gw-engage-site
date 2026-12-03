@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Privacy notice · gw | engage</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="How gw | engage collects, uses and shares personal information, and the choices you have.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="bundle.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div id="root">
+  <div class="boot"><h1>Privacy notice</h1></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="bundle.js"></script>
+<script src="site.js"></script>
+<script>
+(function () {
+  var S = window.Site, h = S.h, G = S.G;
+
+  function P() { return h.apply(null, ["p", null].concat([].slice.call(arguments))); }
+  function UL(items) { return h("ul", null, items.map(function (x, i) { return h("li", { key: i }, x); })); }
+  function B(t) { return h("strong", null, t); }
+  function A(href, t) { return h("a", { href: href, rel: href.indexOf("http") === 0 ? "noopener" : null }, t); }
+  function TBD(t) { return h("mark", { className: "tbd" }, t); }
+  var BRAND = h("span", { className: "brand-name" }, "gw | engage");
+
+  var toc = [
+    ["short", "The short version"],
+    ["scope", "Who we are and what this covers"],
+    ["collect", "What we collect"],
+    ["advertising", "Our advertising work for clients"],
+    ["use", "How we use information"],
+    ["share", "How we share information"],
+    ["choices", "Cookies, ads and your choices"],
+    ["rights", "Your privacy rights"],
+    ["sensitive", "Sensitive information"],
+    ["retention", "How long we keep information"],
+    ["security", "How we protect information"],
+    ["children", "Children"],
+    ["states", "State-specific information"],
+    ["changes", "Changes to this notice"],
+    ["contact", "How to reach us"]
+  ];
+
+  function Sec(p) {
+    return h("section", { id: p.id, className: "legal-sec", "aria-labelledby": p.id + "-h" },
+      h("h2", { id: p.id + "-h" }, p.title), p.children);
+  }
+
+  var caRows = [
+    ["Identifiers", "Name, email address, IP address, cookie IDs, mobile advertising IDs and similar online identifiers", "You; your device; data and advertising partners; clients"],
+    ["Professional information", "Organization, job title, work contact details", "You; business contacts; publicly available sources"],
+    ["Demographic characteristics", "Age range, gender and similar characteristics, some of which may be protected under law", "Data and research partners; survey responses"],
+    ["Internet and ad activity", "Pages viewed on our site, ads seen or clicked, and how campaigns performed", "Your device; advertising platforms and partners"],
+    ["Approximate location", "City, state, ZIP code or region, usually derived from an IP address or provided by partners", "Your device; advertising platforms and partners"],
+    ["Inferences", "Modeled predictions such as likely interest in or engagement with public issues", "Created by us or our partners from the categories above"],
+    ["Survey responses", "Answers to research questions about issues and media habits", "Research and survey partners"]
+  ];
+
+  function Privacy() {
+    return h(S.Shell, { active: "privacy" },
+      h(S.Band, { label: "Privacy notice" },
+        h("div", { className: "legal-intro" },
+          h(G.Eyebrow, null, "Privacy notice"),
+          h("h1", { className: "intro-title" }, h("span", { className: "lt" }, "How we handle"), " ", h("span", { className: "bd" }, "personal information.")),
+          h("p", { className: "legal-meta" }, "Last updated ", TBD("[effective date]"), ". Draft for legal review; not yet in effect."))),
+
+      h(S.Band, { label: "Notice text", tight: true },
+        h("div", { className: "legal" },
+          h("nav", { className: "legal-toc", "aria-label": "On this page" },
+            h("p", { className: "legal-toc-h" }, "On this page"),
+            h("ol", null, toc.map(function (t) { return h("li", { key: t[0] }, A("#" + t[0], t[1])); }))),
+
+          h("div", { className: "legal-body" },
+            h(Sec, { id: "short", title: "The short version" },
+              UL([
+                "We collect what you send us through this site, basic technical information from your browser, and information we use to plan, buy and measure advertising for our clients.",
+                "We use it to answer you, run and improve our services, and deliver and measure ad campaigns about public issues.",
+                "We share it with the service providers and advertising partners who help us do that work, and as the law requires.",
+                "Depending on where you live, you can ask to see, correct or delete your information, and opt out of targeted advertising and the “sale” or “sharing” of your information.",
+                "We work on issues, never to elect a party or candidate."
+              ])),
+
+            h(Sec, { id: "scope", title: "Who we are and what this covers" },
+              P(BRAND, " (", TBD("[legal entity name]"), ", “we” or “us”) plans and buys paid media for public affairs and PR agencies, businesses, trade groups and nonprofits."),
+              P("This notice explains how we collect, use and share personal information when you visit our website, contact us or do business with us, and when we deliver advertising for our clients. It applies across the United States. Some state laws give residents extra rights, which we describe below."),
+              P("When we run a campaign, the advertiser is our client. Our clients, the platforms that show ads, and our research partners each have their own privacy notices, and those notices govern their own practices.")),
+
+            h(Sec, { id: "collect", title: "What we collect" },
+              h("h3", null, "Information you give us"),
+              P("When you contact us, ask for our 2028 early-state briefing or work with us, we collect what you provide: usually your name, organization, work email, the topic you choose and your message. If you become a client or partner, we also keep business contact and billing details."),
+              h("h3", null, "Information collected automatically"),
+              P("When you visit our site, our hosting provider and we may receive standard technical information, such as your IP address, browser and device type, the pages you view, the referring page, and the date and time of your visit. We may use cookies, pixels and similar tools, including analytics tools, to understand how the site is used and to measure our own marketing."),
+              h("h3", null, "Information from other sources"),
+              P("We may receive information from data providers, research and survey partners, advertising platforms, clients, business contacts and publicly available sources, including government records where their use is permitted.")),
+
+            h(Sec, { id: "advertising", title: "Our advertising work for clients" },
+              P("Our job is to put our clients' messages about public issues in front of the right audiences. To do that, we and our partners may use:"),
+              UL([
+                h(React.Fragment, null, B("Audience data. "), "Information licensed from data providers or supplied by clients, such as demographic characteristics, approximate location, professional information and civic or community engagement drawn from public records or other lawful sources."),
+                h(React.Fragment, null, B("Survey research. "), "Answers from people who choose to take part in surveys run through our research partners. Those partners collect responses under their own notices. We may receive responses with information that lets us connect them to advertising audiences."),
+                h(React.Fragment, null, B("Online identifiers and ad activity. "), "Cookie IDs, mobile advertising IDs, IP addresses and records of which ads were shown or clicked, received through the advertising platforms we buy on."),
+                h(React.Fragment, null, B("Models. "), "We use this information to build and train predictive models, including AI models, that estimate how valuable an ad opportunity is for a campaign, and to measure what changed after people saw an ad.")
+              ]),
+              P("The scores our models produce stay inside the models and buying systems. We don't attach them to individual records or sell them. Clients receive aggregate reports, not lists of the people who saw their ads.")),
+
+            h(Sec, { id: "use", title: "How we use information" },
+              UL([
+                "To respond to inquiries, send what you ask for (such as the briefing) and stay in touch about our services.",
+                "To plan, buy, deliver, optimize and measure advertising for our clients.",
+                "To conduct research, and to build, train and improve our models and services.",
+                "To operate, secure and improve our website, and to understand how it's used.",
+                "To send marketing emails, which you can stop at any time with the unsubscribe link.",
+                "To prevent fraud, enforce our agreements, and meet legal, tax and regulatory obligations.",
+                "For other purposes we describe when we collect the information, or with your consent."
+              ]),
+              P("We may also create de-identified or aggregated information. When we do, we maintain it in de-identified form and don't try to re-identify it, except as the law allows.")),
+
+            h(Sec, { id: "share", title: "How we share information" },
+              UL([
+                h(React.Fragment, null, B("Service providers"), " who work on our behalf, such as hosting, email, CRM, analytics, research and security providers."),
+                h(React.Fragment, null, B("Advertising platforms and partners"), ", such as demand-side platforms, publishers, measurement firms and data providers, to deliver and measure campaigns."),
+                h(React.Fragment, null, B("Clients"), ", usually as aggregate campaign reports."),
+                h(React.Fragment, null, B("Legal and safety"), ": when we believe disclosure is required by law, legal process or a government request, or is needed to protect rights, property or safety."),
+                h(React.Fragment, null, B("Business changes"), ": in connection with a merger, acquisition, financing or sale of assets, subject to this notice."),
+                h(React.Fragment, null, B("With your consent"), " or at your direction.")
+              ]),
+              P("Some of our advertising activity, like most digital advertising, may count as a “sale” or “sharing” of personal information, or as “targeted advertising,” under certain state laws. You can opt out as described below.")),
+
+            h(Sec, { id: "choices", title: "Cookies, ads and your choices" },
+              UL([
+                h(React.Fragment, null, B("Opt out of targeted advertising, sale and sharing. "), "Email us at ", TBD("[privacy email]"), " or use our ", A("contact.html", "contact page"), " and tell us you want to opt out. We'll apply it to the information we hold about you."),
+                h(React.Fragment, null, B("Global Privacy Control. "), "If your browser sends a Global Privacy Control signal, we treat it as a request to opt out of sale, sharing and targeted advertising for that browser. We don't currently respond to other “Do Not Track” signals, because there is no common standard for them."),
+                h(React.Fragment, null, B("Industry opt-outs. "), "You can opt out of interest-based ads from many participating companies through the ", A("https://optout.aboutads.info/", "Digital Advertising Alliance"), " and the ", A("https://optout.networkadvertising.org/", "Network Advertising Initiative"), "."),
+                h(React.Fragment, null, B("Your browser and device. "), "You can block or delete cookies in your browser settings, and reset or limit your mobile advertising ID in your device settings. Opt-outs that rely on cookies only work in the browser where you set them."),
+                h(React.Fragment, null, B("Email. "), "Every marketing email includes an unsubscribe link.")
+              ])),
+
+            h(Sec, { id: "rights", title: "Your privacy rights" },
+              P("Depending on the state you live in, you may have the right to:"),
+              UL([
+                "Know what personal information we have about you and get a copy, including in a portable format.",
+                "Correct inaccurate personal information.",
+                "Delete personal information we hold about you.",
+                "Opt out of the sale or sharing of your personal information, targeted advertising, and certain profiling.",
+                "Limit our use of sensitive personal information, or withdraw consent you gave for it.",
+                "Get a list of the third parties we've disclosed your information to, where state law provides that right."
+              ]),
+              h("h3", null, "How to make a request"),
+              P("Email ", TBD("[privacy email]"), " or use our ", A("contact.html", "contact page"), " and choose “Not sure yet.” Tell us which right you're using and the state you live in. We'll confirm receipt and respond within the time your state's law requires, usually 45 days, which may be extended where the law allows."),
+              h("h3", null, "Verification and authorized agents"),
+              P("To protect your information, we may need to verify your identity before acting on a request, usually by matching information you give us to what we hold. You can use an authorized agent; we may ask for proof that you authorized them and confirm your identity directly with you."),
+              h("h3", null, "Appeals"),
+              P("If we decline your request, you can appeal by replying to our decision with “Appeal” in the subject line. We'll respond within the time your state's law requires. If you're not satisfied with the result, you can contact your state attorney general."),
+              h("h3", null, "No discrimination"),
+              P("We won't discriminate against you for using your privacy rights.")),
+
+            h(Sec, { id: "sensitive", title: "Sensitive information" },
+              P("Some state laws treat certain information, such as racial or ethnic origin, religious beliefs, health information, precise geolocation and information about children, as sensitive. We may receive limited sensitive information, for example in survey responses or licensed demographic data. We use it only as the law permits, and we obtain consent, or rely on partners who have obtained it, where the law requires."),
+              P("We don't collect consumer health data, as defined under Washington and Nevada law, through this website.")),
+
+            h(Sec, { id: "retention", title: "How long we keep information" },
+              P("We keep personal information for as long as we need it for the purposes described here, such as answering you, running and measuring campaigns, maintaining our models, keeping business records and meeting legal obligations. How long depends on the type of information, why we have it, our contracts with clients and partners, and legal requirements. When we no longer need it, we delete it, de-identify it or aggregate it.")),
+
+            h(Sec, { id: "security", title: "How we protect information" },
+              P("We use reasonable administrative, technical and physical safeguards suited to the information we handle. No system is perfectly secure, so we can't guarantee the security of any information.")),
+
+            h(Sec, { id: "children", title: "Children" },
+              P("Our website and services aren't directed to children under 13, and we don't knowingly collect personal information from them. We don't knowingly sell or share the personal information of anyone under 16, or use it for targeted advertising. If you believe a child has given us personal information, contact us and we'll delete it.")),
+
+            h(Sec, { id: "states", title: "State-specific information" },
+              h("h3", null, "California"),
+              P("In the past 12 months, we may have collected the categories of personal information below. We use them for the purposes in “How we use information” and disclose them to the recipients in “How we share information.” We may have sold or shared identifiers, internet and ad activity, approximate location, demographic characteristics and inferences with advertising platforms and partners for advertising purposes. We don't knowingly sell or share the information of consumers under 16."),
+              h("div", { className: "legal-table-wrap" },
+                h("table", { className: "legal-table" },
+                  h("thead", null, h("tr", null, h("th", { scope: "col" }, "Category"), h("th", { scope: "col" }, "Examples"), h("th", { scope: "col" }, "Sources"))),
+                  h("tbody", null, caRows.map(function (r) {
+                    return h("tr", { key: r[0] }, h("th", { scope: "row" }, r[0]), h("td", null, r[1]), h("td", null, r[2]));
+                  })))),
+              P("We use sensitive personal information only for purposes permitted without a right to limit under California law, or with consent where required."),
+              h("h3", null, "Other states"),
+              P("Residents of states with comprehensive privacy laws, including Colorado, Connecticut, Delaware, Indiana, Iowa, Kentucky, Maryland, Minnesota, Montana, Nebraska, New Hampshire, New Jersey, Oregon, Rhode Island, Tennessee, Texas, Utah and Virginia, may use the rights in “Your privacy rights” as their state's law provides. Nevada residents may opt out of the sale of covered information by emailing ", TBD("[privacy email]"), ".")),
+
+            h(Sec, { id: "changes", title: "Changes to this notice" },
+              P("We may update this notice from time to time. When we do, we'll change the “Last updated” date above, and if the changes are significant we'll give more prominent notice as the law requires.")),
+
+            h(Sec, { id: "contact", title: "How to reach us" },
+              P("Questions or requests about privacy: ", TBD("[privacy email]"), "."),
+              P("Mail: ", BRAND, ", Attn: Privacy, ", TBD("[mailing address]"), "."))))));
+  }
+  S.render(h(Privacy));
+
+})();
+</script>
+</body>
+</html>

@@ -23,9 +23,9 @@
   var S = window.Site, h = S.h, G = S.G;
 
   var pillars = [
-    { k: "Find", title: "The right audience", body: "Polling, research and survey data show who matters and where they are." },
-    { k: "Reach", title: "Every screen they use", body: "Cross-screen plans, bought in-house and optimized every day." },
-    { k: "Prove", title: "What actually changed", body: "Survey-measured lift and a weekly report you can hand to a client." }
+    { k: "Before we buy", title: "Finding your audience", body: "Polling, research and our own survey data tell us who matters for your issue and where they spend their time." },
+    { k: "While it runs", title: "Planning and buying", body: "One plan across every screen, bought by our own team and checked every day." },
+    { k: "Every week", title: "Showing what changed", body: "Surveys measure what moved, and a plain-language report lands in your inbox, ready to forward." }
   ];
   var products = [
     { variant: "reach", name: "Primary Impact", tag: "Maximum reach, when it matters most.", href: "primary-suite.html#impact" },
@@ -33,16 +33,16 @@
     { variant: "persuasion", name: "Primary Persuasion", tag: "Change the conversation, and prove it.", href: "primary-suite.html#persuasion" }
   ];
   var who = [
-    { icon: "users", title: "Agencies and consultants", body: "Public affairs and PR firms. Our core partners.", core: true },
+    { icon: "users", title: "Agencies and consultants", body: "Public affairs and PR firms. Most of our work is with you.", core: true },
     { icon: "building", title: "Businesses", body: "Corporate affairs and reputation teams." },
     { icon: "layers", title: "Trade groups", body: "Associations and coalitions." },
     { icon: "shield-check", title: "Nonprofits", body: "Issue and advocacy organizations." }
   ];
   var steps = [
-    { title: "Research", body: "We start with your objective, then find where your audience is." },
-    { title: "Plan", body: "A cross-screen plan, with the reasoning written down." },
-    { title: "Deliver", body: "Bought in-house and optimized every day." },
-    { title: "Report", body: "A weekly report in plain language, ready for your client." }
+    { title: "We ask a lot of questions", body: "What are you trying to change, and who needs to hear it? We start there." },
+    { title: "We write the plan down", body: "You get the plan and our reasoning, so you can walk your client through it." },
+    { title: "We buy it and watch it", body: "Our own team buys the media and checks on it every day." },
+    { title: "We tell you what changed", body: "A weekly report in plain language, including what didn't work." }
   ];
 
   function Home() {
@@ -50,16 +50,16 @@
       h("div", { className: "band hero-band" },
         h(G.Hero, {
           eyebrow: "Paid media for public affairs and PR",
-          lead: "Reach the people",
-          title: "who decide the outcome.",
-          body: "We plan and buy paid media for agencies, businesses, trade groups and nonprofits. You bring the objective. We find the audience.",
+          lead: "Put your issue in front of",
+          title: "the people who shape it.",
+          body: "You know the issue and the message. We find the people who need to hear it, using our own survey data and custom AI models, buy the media, and show you what changed.",
           primary: { label: "Start a conversation", href: "contact.html" },
-          secondary: { label: "See what we do", href: "services.html" },
-          aside: h(S.AudienceField, { caption: "Survey data and custom AI models pick the right people out of the crowd." })
+          secondary: { label: "Get the 2028 briefing", href: "contact.html?topic=briefing" },
+          aside: h(S.AudienceField, { caption: "Our survey data and custom AI models pick out the people worth reaching." })
         })),
 
       h(S.Band, { label: "What we do" },
-        h(G.SectionHeader, { eyebrow: "What we do", title: "Full-service paid media, from research to results" }),
+        h(G.SectionHeader, { title: "We handle the media, so you can focus on the message", body: "Strategy, message and creative stay with you. Take everything below, or just the part you need." }),
         h("ul", { className: "pillars" }, pillars.map(function (p) {
           return h("li", { key: p.k, className: "pillar" },
             h("span", { className: "pillar-k" }, p.k),
@@ -67,14 +67,16 @@
             h("p", null, p.body));
         })),
         h("div", { className: "row-end" }, h(G.TextLink, { href: "services.html" }, "All services and channels")),
-        h(S.PartnerStrip, { compact: true, label: "Certified on the platforms we buy" })),
+        h(S.PartnerStrip, { compact: true, label: "Our buyers are certified on" })),
+
+      h(S.ProofBand),
 
       h(S.Band, { navy: true, label: "The Primary Suite" },
         h("div", { className: "navy-split" },
           h("div", { className: "navy-copy" },
             h(G.Eyebrow, { inverse: true }, "The Primary Suite"),
-            h("h2", null, "Built for the 2028 primaries"),
-            h("p", null, "Our own survey data trains custom AI models that value every impression before it's bought. Three products, one for each goal."),
+            h("h2", null, "Planning for the 2028 primaries?"),
+            h("p", null, "For a few months, the early states get more attention than anywhere else. The Primary Suite uses our own survey data and custom AI models to find the most engaged people there, and puts your issue in front of them."),
             h(G.Button, { variant: "inverse", href: "primary-suite.html", icon: "arrow-right" }, "How it works")),
           h("ul", { className: "prod-links" }, products.map(function (p) {
             return h("li", { key: p.name },
@@ -84,23 +86,25 @@
                 h(G.Icon, { name: "arrow-right" })));
           })))),
 
+      h(S.Band, { label: "Free 2028 early-state briefing", tight: true }, h(S.BriefingPanel)),
+
       h(S.Band, { alt: true, label: "Who we work with" },
         h("div", { className: "split" },
           h(G.SectionHeader, {
-            eyebrow: "Who we work with",
-            title: "Built for agencies. Open to anyone with an issue.",
-            body: "We plan and buy the media. Strategy, message and creative stay with you."
+            title: "Most of our partners are agencies",
+            body: "A lot of our work runs quietly under an agency's name, and we like it that way. We also work directly with businesses, trade groups and nonprofits that have an issue to carry."
           }),
           h("ul", { className: "who" }, who.map(function (w) {
             return h("li", { key: w.title, className: w.core ? "core" : "" },
               h(G.Icon, { name: w.icon, size: 24 }),
               h("strong", null, w.title),
               h("span", null, w.body));
-          })))),
+          }))),
+        h("div", { className: "note-band-after" }, h(S.FounderNote, { short: true }))),
 
       h(S.Band, { label: "How we work" },
         h(G.DiamondDivider, { count: 3, align: "left" }),
-        h(G.SectionHeader, { eyebrow: "How we work", title: "We listen first", body: "Four steps, so you always know where things stand." }),
+        h(G.SectionHeader, { title: "We listen first", body: "Here's what working together looks like." }),
         h(G.Steps, { items: steps })),
 
       h(S.ClosingCTA, { tight: true }));

@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Research, planning, buying, measurement and reporting for paid media.">
+<meta name="description" content="Research, planning, buying, measurement and reporting: everything between your message and the people who need it.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="bundle.css">
 <link rel="stylesheet" href="site.css">
@@ -23,12 +23,12 @@
   var S = window.Site, h = S.h, G = S.G;
 
   var services = [
-    { icon: "chart-bar", title: "Audience research", body: "Polling, online focus groups and analytics show where your audience is and how to reach them." },
-    { icon: "layers", title: "Cross-screen planning", body: "One plan across screens, built on Nielsen and comScore data, brand-safe and timed to your audience." },
-    { icon: "target", title: "In-house buying", body: "Our own team buys across multiple DSPs with preferred supply, and optimizes every campaign daily." },
-    { icon: "chart-line", title: "Measurement and lift", body: "ACR data shows what ran. Exposed and unexposed surveys show what changed." },
-    { icon: "document", title: "Weekly reporting", body: "A plain-language report every week, ready to pass to clients, funders and partners." },
-    { icon: "users", title: "Agency partnership", body: "We work as an extension of your media team: shaping the plan with you and answering digital questions as they come up." }
+    { title: "Audience research", body: "Polling, online focus groups and analytics tell us where your audience spends time and what reaches them." },
+    { title: "Cross-screen planning", body: "One plan across every screen, built on Nielsen and comScore data, with our reasoning written down." },
+    { title: "In-house buying", body: "Our own team buys across several DSPs with preferred supply, and checks every campaign daily." },
+    { title: "Measurement and lift", body: "ACR data shows what ran. Surveys of people who did and didn't see the ads show what changed." },
+    { title: "Weekly reporting", body: "A plain-language report every week that you can forward to clients, funders and partners." },
+    { title: "Agency partnership", body: "We work as an extension of your media team: shaping the plan with you and answering digital questions as they come up." }
   ];
   var channels = [
     { icon: "tv", title: "Connected and linear TV", body: "Premium publishers, live sports and addressable CTV." },
@@ -45,34 +45,33 @@
     return h(S.Shell, { active: "services" },
       h(S.PageIntro, {
         eyebrow: "Services",
-        lead: "Full-service paid media,",
-        title: "from research to results.",
-        body: "You bring the strategy, message and creative. We handle research, planning, buying, measurement and reporting. Take all of it or any part.",
+        lead: "Everything between your message",
+        title: "and the people who need it.",
+        body: "You bring the strategy, message and creative. We take care of research, planning, buying, measurement and reporting. Use all of it, or just the part you need.",
         aside: h(S.Lattice, { variant: "columns", cols: 10, rows: 12, label: "Diamonds arranged in orderly colored columns, standing for structured coverage across screens." })
       }),
 
       h(S.Band, { label: "What we do" },
-        h("div", { className: "grid-3" }, services.map(function (c) {
-          return h(G.Card, { key: c.title, icon: c.icon, title: c.title }, c.body);
+        h("div", { className: "svc-head" }, h(G.SectionHeader, { title: "What we can take off your plate" })),
+        h("ul", { className: "svc-list" }, services.map(function (c) {
+          return h("li", { key: c.title }, h("h3", null, c.title), h("p", null, c.body));
         }))),
 
       h(S.Band, { id: "channels", alt: true, label: "Channels" },
-        h(G.SectionHeader, { eyebrow: "Channels", title: "Every screen your audience uses", body: "Planned together as one buy, programmatic and direct, so the message stays consistent." }),
+        h(G.SectionHeader, { title: "Where your audience is", body: "We plan these together as one buy, so the message stays consistent wherever people see it." }),
         h("ul", { className: "channels" }, channels.map(function (c) {
           return h("li", { key: c.title, className: "channel" },
             h("span", { className: "channel-icon" }, h(G.Icon, { name: c.icon, size: 32 })),
             h("div", { className: "channel-text" }, h("h3", null, c.title), h("p", null, c.body)));
         })),
-        h(S.PartnerStrip, null)),
+        h(S.PartnerStrip, { label: "Our buyers are certified on" })),
 
-      h(S.Band, { navy: true, label: "The Primary Suite" },
-        h("div", { className: "navy-split" },
-          h("div", { className: "navy-copy" },
-            h(G.Eyebrow, { inverse: true }, "The Primary Suite"),
-            h("h2", null, "Survey data and custom AI, for the 2028 primaries"),
-            h("p", null, "Three products that value every impression before it's bought."),
-            h(G.Button, { variant: "inverse", href: "primary-suite.html", icon: "arrow-right" }, "Explore the Primary Suite")),
-          h("div", { className: "navy-art", "aria-hidden": "true" }, h(S.Lattice, { variant: "select", cols: 12, rows: 9, onDark: true })))),
+      h(S.Band, { label: "Planning for 2028" },
+        h(S.BriefingPanel, {
+          title: "Planning for the 2028 primaries?",
+          body: "Start with our free early-state briefing: a short, plain-language guide to reaching engaged audiences in the early primary states, and when to start planning.",
+          more: { href: "primary-suite.html", label: "See the Primary Suite" }
+        })),
 
       h(S.ClosingCTA, null));
   }

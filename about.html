@@ -23,45 +23,46 @@
   var S = window.Site, h = S.h, G = S.G;
 
   var principles = [
-    { icon: "diamond", title: "Post-partisan", body: "We work on issues and understanding, never to elect a party or candidate." },
-    { icon: "layers", title: "Behind your brand", body: "Much of our work runs under the agency's name. We collaborate, never compete." },
-    { icon: "building", title: "We've been in your shoes", body: "Former communications staff, government leaders and campaign professionals." },
-    { icon: "clock", title: "Across time zones", body: "A remote team across the U.S., so questions get answered during your working day." },
-    { icon: "shield-check", title: "Always current", body: "Every buyer is platform-certified, and our research staff tracks what's next." },
-    { icon: "target", title: "Outcomes over reach", body: "We report who was reached and what changed, with the data behind it." }
+    { icon: "diamond", title: "Issues, never candidates", body: "We work on issues and understanding. We don't run campaigns to elect anyone." },
+    { icon: "layers", title: "Happy in the background", body: "A lot of our work runs under an agency's name. We're there to make you look good." },
+    { icon: "shield-check", title: "Certified and current", body: "Every buyer is certified on the platforms we use, and our research team keeps an eye on what's next." },
+    { icon: "clock", title: "On your working hours", body: "Our team is spread across the U.S., so you'll get answers during your working day." }
   ];
   var faqs = [
     { q: "Who do you work with?", a: "Public affairs and PR agencies and consultants are our core partners. We also work directly with businesses, trade groups and nonprofits." },
     { q: "What do you handle?", a: "Media planning and buying, plus the work around it: audience research, measurement and weekly reporting. Take all of it or any part." },
     { q: "Do you create ads or set strategy?", a: "No. We're a media planning and buying partner only. You or your agency bring the strategy, message and creative." },
-    { q: "Do you work white-label?", a: "Yes. Much of our work runs under the agency's name, and we're comfortable staying in the background." },
+    { q: "Do you work white-label?", a: "Yes. A lot of our work runs under the agency's name, and we're comfortable staying in the background." },
     { q: "Are you partisan?", a: "No. We work on issues, policy and reputation, and we don't run campaigns to elect any party or candidate." },
     { q: "Which channels do you buy?", a: "Connected and linear TV, YouTube, online video, audio, display and mobile, social, search and out-of-home, programmatic and direct." },
-    { q: "How do we get started?", a: "Tell us about the objective and the timing on our contact page. We'll come back with questions before we come back with a plan." }
+    { q: "What's in the 2028 early-state briefing?", a: "A short, plain-language guide to reaching engaged audiences in the early primary states, and when to start planning. It's free; ask for a copy on our contact page." },
+    { q: "How do we get started?", a: "Tell us what you're working on through our contact page. We'll come back with questions before we come back with a plan." }
   ];
 
   function About() {
     return h(S.Shell, { active: "about" },
       h(S.PageIntro, {
         eyebrow: h(React.Fragment, null, "About ", h("span", { className: "brand-name" }, "gw | engage")),
-        lead: "Above the fray,",
-        title: "and on your side.",
-        body: "We understand media, policy and public affairs because we've done the work ourselves. Great media is more than numbers on a page.",
+        lead: "We're media people",
+        title: "who've sat where you sit.",
+        body: "Our team includes former communications staff, government leaders and campaign professionals. We know what it's like to answer to a client, so we try to be the media partner we always wanted.",
         aside: h(S.Lattice, { variant: "cluster", cols: 10, rows: 12, label: "A compact cluster of filled diamonds in a field of outlines, standing for a steady, focused team." })
       }),
 
-      h(S.Band, { label: "What we believe" },
+      h(S.Band, { label: "A note from us" }, h(S.FounderNote)),
+
+      h(S.Band, { alt: true, label: "What you can count on" },
         h("div", { className: "split" },
-          h(G.SectionHeader, { eyebrow: "What we believe", title: "Specialists who listen first" }),
+          h(G.SectionHeader, { title: "What you can count on" }),
           h("ul", { className: "principles" }, principles.map(function (p) {
             return h("li", { key: p.title, className: "principle" },
               h("div", { className: "principle-head" }, h(G.Icon, { name: p.icon, size: 20 }), h("span", null, p.title)),
               h("p", null, p.body));
           })))),
 
-      h(S.Band, { id: "faq", alt: true, label: "Questions" },
+      h(S.Band, { id: "faq", label: "Questions" },
         h("div", { className: "faq" },
-          h(G.SectionHeader, { eyebrow: "Questions", title: "What agencies ask us first" }),
+          h(G.SectionHeader, { title: "What agencies ask us first" }),
           h(G.Accordion, { items: faqs, defaultOpen: 0 }))),
 
       h(S.ClosingCTA, null));

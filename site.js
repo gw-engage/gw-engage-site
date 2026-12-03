@@ -56,9 +56,61 @@
     return h(Band, { label: "Start a conversation", tight: p.tight },
       h(G.CTABanner, {
         title: p.title || "Have an issue that needs the right audience?",
-        body: p.body || "Tell us what you need to achieve. We'll listen first.",
-        action: { label: "Start a conversation", href: "contact.html" }
+        body: p.body || "Tell us what you're working on. We'll listen first, then come back with questions.",
+        action: { label: "Start a conversation", href: p.href || "contact.html" }
       }));
+  }
+
+  /* ---- Founder note ------------------------------------------------------
+     Signed by a named person once FOUNDER.name is filled in; until then it
+     is signed by the team. Keep the title free of any parent-company tie. */
+  var FOUNDER = { name: "", title: "" };
+
+  var NOTE = [
+    "Most people who read this page do what we used to do: take an issue someone cares about and work out how to get it heard. It's hard work, usually on a deadline, for a client who wants to know it worked.",
+    "We started gw | engage to make the media part of that job easier. We listen before we plan, we buy and watch every campaign ourselves, and we tell you plainly what moved and what didn't.",
+    "We work on issues, never candidates. If you're carrying one, we'd like to hear about it."
+  ];
+
+  function Signature() {
+    return FOUNDER.name
+      ? h("p", { className: "note-sig" }, h("strong", null, FOUNDER.name), FOUNDER.title ? h("span", null, FOUNDER.title) : null)
+      : h("p", { className: "note-sig" }, h("strong", null, "The ", h("span", { className: "brand-name" }, "gw | engage"), " team"));
+  }
+
+  function FounderNote(p) {
+    var paras = p && p.short ? [NOTE[1]] : NOTE;
+    return h("figure", { className: "note" + (p && p.short ? " note-short" : "") },
+      h("span", { className: "note-mark", "aria-hidden": "true" }),
+      h("blockquote", null, paras.map(function (t, i) { return h("p", { key: i }, t); })),
+      h("figcaption", null, h(Signature)),
+      p && p.short ? h(G.TextLink, { href: "about.html" }, "Read the full note") : null);
+  }
+
+  /* ---- Proof in numbers ---------------------------------------------------
+     Renders nothing until real, cleared figures are added. Each entry:
+     { value: "40+", label: "years of combined experience" }. Never invent. */
+  var PROOF = [];
+
+  function ProofBand() {
+    if (!PROOF.length) return null;
+    return h(Band, { label: "By the numbers" },
+      h("ul", { className: "proof" }, PROOF.map(function (x) {
+        return h("li", { key: x.label }, h("strong", null, x.value), h("span", null, x.label));
+      })));
+  }
+
+  /* ---- Free 2028 early-state briefing (give first) ----------------------- */
+  function BriefingPanel(p) {
+    return h("aside", { className: "briefing", "aria-label": "Free 2028 early-state briefing" },
+      h("div", { className: "briefing-art", "aria-hidden": "true" }, h(Lattice, { variant: "influence", cols: 7, rows: 6 })),
+      h("div", { className: "briefing-copy" },
+        h("span", { className: "briefing-k" }, "Free, no strings"),
+        h("h2", null, (p && p.title) || "The 2028 early-state briefing"),
+        h("p", null, (p && p.body) || "A short, plain-language guide to reaching engaged audiences in the early primary states, and when to start planning. Ask for a copy and we'll send it over."),
+        h("div", { className: "gwe-actions" },
+          h(G.Button, { href: "contact.html?topic=briefing", variant: "secondary", icon: "arrow-right" }, "Request the briefing"),
+          p && p.more ? h(G.TextLink, { href: p.more.href }, p.more.label) : null)));
   }
 
   /* ---- Diamond lattice illustrations ------------------------------------
@@ -234,12 +286,16 @@
     });
   }
 
-  var INQUIRY_TYPES = ["Primary Suite (2028 primaries)", "Public affairs campaign", "PR initiative", "Corporate reputation", "Nonprofit or association campaign", "Not sure yet"];
+  var INQUIRY_TYPES = ["2028 early-state briefing", "Primary Suite (2028 primaries)", "Public affairs campaign", "PR initiative", "Corporate reputation", "Nonprofit or association campaign", "Not sure yet"];
   var EMPTY = { name: "", organization: "", email: "", inquiryType: "", message: "" };
 
   function initialValues() {
     var v = Object.assign({}, EMPTY);
-    try { if (/[?&]topic=suite\b/.test(window.location.search)) v.inquiryType = INQUIRY_TYPES[0]; } catch (e) {}
+    try {
+      var q = window.location.search;
+      if (/[?&]topic=briefing\b/.test(q)) v.inquiryType = INQUIRY_TYPES[0];
+      else if (/[?&]topic=suite\b/.test(q)) v.inquiryType = INQUIRY_TYPES[1];
+    } catch (e) {}
     return v;
   }
 
@@ -315,7 +371,7 @@
       h(G.Select, { id: "c-type", name: "inquiryType", label: "What are you working on?", placeholder: "Choose one", className: "full",
         options: INQUIRY_TYPES, value: values.inquiryType, onChange: field("inquiryType") }),
       h(G.TextField, { id: "c-msg", name: "message", label: "Objective and timing", multiline: true, rows: 5, className: "full",
-        hint: "A few lines is plenty. Who do you need to reach, and by when?", value: values.message, onChange: field("message") }),
+        hint: "A few lines is plenty. What's the issue, who do you need to reach, and by when?", value: values.message, onChange: field("message") }),
       status === "failed" ? h(G.Callout, { tone: "warning", title: "Your message didn't go through", className: "full" },
         failure + " Your entries are still here, so you can try again.") : null,
       h("div", { className: "form-actions" },
@@ -347,5 +403,5 @@
 
   function render(el) { ReactDOM.createRoot(document.getElementById("root")).render(el); }
 
-  window.Site = { h: h, G: G, Shell: Shell, Band: Band, PageIntro: PageIntro, ClosingCTA: ClosingCTA, Lattice: Lattice, AudienceField: AudienceField, ContactForm: ContactForm, PartnerStrip: PartnerStrip, render: render };
+  window.Site = { h: h, G: G, Shell: Shell, Band: Band, PageIntro: PageIntro, ClosingCTA: ClosingCTA, Lattice: Lattice, AudienceField: AudienceField, ContactForm: ContactForm, PartnerStrip: PartnerStrip, FounderNote: FounderNote, ProofBand: ProofBand, BriefingPanel: BriefingPanel, render: render };
 })();

@@ -9,8 +9,10 @@
   --lime: #ccdc95;
   --teal: #7ebfbf;
   --mist: #bcdbd9;
-  --surface: #ffffff;
-  --surface-alt: #f2f1f1;
+  --surface: #fcfbf8; /* warm paper */
+  --surface-alt: #f5f2ec; /* warm stone */
+  --lime-tint: #f5f8e6;
+  --sage-tint: #eef5ee;
   --muted: #5c6080;
   --navy-hover: #353a6b;
   --line: #d9dbe3;
@@ -71,8 +73,8 @@ section[id], div[id] { scroll-margin-top: 92px; }
 .spec dt { font-size: 12px; line-height: 20px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--green-text); }
 .spec dd { margin: 0; font-size: 14px; line-height: 20px; color: var(--navy); }
 .moat { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-8); padding: var(--space-8); background: var(--surface); border: 1px solid var(--line); }
-.moat-head h3 { margin: 0 0 var(--space-2); font-size: 22px; line-height: 28px; font-weight: 700; }
-.moat-head p { margin: 0; font-size: 15px; line-height: 23px; color: var(--muted); }
+.moat-head h2, .moat-head h3 { margin: 0 0 var(--space-2); font-size: 30px; line-height: 36px; font-weight: 700; }
+.moat-head p { margin: 0; font-size: 17px; line-height: 26px; color: var(--muted); }
 .moat-table-wrap { overflow-x: auto; min-width: 0; }
 .moat-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
 .moat-table th, .moat-table td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); }
@@ -311,3 +313,53 @@ section[id], div[id] { scroll-margin-top: 92px; }
 .partners-compact .partner { height: 72px; background: var(--surface-alt); border-color: var(--surface-alt); }
 @media (max-width: 860px) { .partner-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .partner-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .partner { height: 64px; padding: 0 12px; } .partner-name { font-size: 15px; } }
+
+/* ---- Warmth layer (Cialdini pass, 2026-12-03) ---------------------------- */
+/* Founder note: a signed, human voice. Sage tint, square corners, one diamond. */
+.note { margin: 0; position: relative; max-width: 820px; background: var(--sage-tint); padding: 48px 56px 40px; }
+.note-mark { position: absolute; top: -7px; left: 56px; width: 22px; height: 13px; background: var(--green); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.note blockquote { margin: 0; }
+.note blockquote p { font-size: 20px; line-height: 31px; color: var(--navy); margin: 0 0 16px; max-width: 64ch; }
+.note figcaption { margin-top: 24px; }
+.note-sig { margin: 0; display: flex; flex-direction: column; }
+.note-sig strong { font-weight: 700; }
+.note-sig span { color: var(--muted); }
+.note-short { padding: 32px 40px; }
+.note-short .note-mark { left: 40px; }
+.note-short blockquote p { font-size: 19px; line-height: 29px; }
+.note .gwe-text-link, .note > a { display: inline-block; margin-top: 16px; }
+
+/* Free briefing panel (give first) */
+.briefing { display: grid; grid-template-columns: 260px 1fr; gap: 48px; align-items: center; background: var(--lime-tint); border-top: 3px solid var(--lime); padding: 40px 48px; }
+.briefing-art svg { width: 100%; height: auto; display: block; }
+.briefing-k { display: block; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--green-text); margin-bottom: 8px; }
+.briefing h2 { font-size: 30px; line-height: 36px; margin: 0 0 12px; }
+.briefing p { font-size: 18px; line-height: 28px; color: var(--muted); margin: 0 0 24px; max-width: 58ch; }
+.briefing .gwe-actions { align-items: center; gap: 24px; }
+
+/* Services as an editorial ruled list */
+.svc-head { margin-bottom: 32px; }
+.svc-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.svc-list li { display: grid; grid-template-columns: minmax(220px, 1fr) 2fr; gap: 32px; padding: 28px 0; border-top: 1px solid var(--line); }
+.svc-list h3 { font-size: 22px; line-height: 28px; margin: 0; display: flex; gap: 12px; align-items: baseline; }
+.svc-list h3::before { content: ""; flex: none; width: 14px; height: 8px; background: var(--sage); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); transform: translateY(-3px); }
+.svc-list p { margin: 0; font-size: 18px; line-height: 28px; color: var(--muted); max-width: 60ch; }
+
+/* Proof figures: rendered only when real numbers exist */
+.proof { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; }
+.proof li { border-top: 3px solid var(--green); padding-top: 16px; }
+.proof strong { display: block; font-size: 44px; line-height: 48px; font-weight: 700; }
+.proof span { color: var(--muted); }
+
+.note-band-after { margin-top: 48px; }
+
+@media (max-width: 860px) {
+  .briefing { grid-template-columns: 1fr; gap: 24px; padding: 32px 24px; }
+  .briefing-art { display: none; }
+  .briefing h2 { font-size: 26px; line-height: 32px; }
+  .svc-list li { grid-template-columns: 1fr; gap: 8px; padding: 24px 0; }
+  .note { padding: 36px 24px 28px; }
+  .note-mark, .note-short .note-mark { left: 24px; }
+  .note blockquote p { font-size: 18px; line-height: 28px; }
+  .note-short { padding: 28px 24px; }
+}

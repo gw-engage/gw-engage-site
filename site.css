@@ -346,7 +346,11 @@ section[id], div[id] { scroll-margin-top: 92px; }
 .svc-list p { margin: 0; font-size: 18px; line-height: 28px; color: var(--muted); max-width: 60ch; }
 
 /* Proof figures: rendered only when real numbers exist */
-.proof { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; }
+.proof-wrap { display: grid; grid-template-columns: 1fr 3fr; gap: 32px; align-items: start; }
+.proof-title { font-size: 30px; line-height: 36px; margin: 0; }
+.proof { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.proof .proof-note { border-top-color: var(--sage); }
+.proof .proof-note span { color: var(--navy); font-size: 18px; line-height: 28px; }
 .proof li { border-top: 3px solid var(--green); padding-top: 16px; }
 .proof strong { display: block; font-size: 44px; line-height: 48px; font-weight: 700; }
 .proof span { color: var(--muted); }
@@ -355,6 +359,7 @@ section[id], div[id] { scroll-margin-top: 92px; }
 
 @media (max-width: 860px) {
   .briefing { grid-template-columns: 1fr; gap: 24px; padding: 32px 24px; }
+  .proof-wrap, .proof { grid-template-columns: 1fr; gap: 24px; }
   .briefing-art { display: none; }
   .briefing h2 { font-size: 26px; line-height: 32px; }
   .svc-list li { grid-template-columns: 1fr; gap: 8px; padding: 24px 0; }

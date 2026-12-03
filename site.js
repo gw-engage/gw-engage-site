@@ -64,7 +64,7 @@
   /* ---- Founder note ------------------------------------------------------
      Signed by a named person once FOUNDER.name is filled in; until then it
      is signed by the team. Keep the title free of any parent-company tie. */
-  var FOUNDER = { name: "", title: "" };
+  var FOUNDER = { name: "Mark Langgin", title: "CEO" };
 
   var NOTE = [
     "Most people who read this page do what we used to do: take an issue someone cares about and work out how to get it heard. It's hard work, usually on a deadline, for a client who wants to know it worked.",
@@ -90,14 +90,22 @@
   /* ---- Proof in numbers ---------------------------------------------------
      Renders nothing until real, cleared figures are added. Each entry:
      { value: "40+", label: "years of combined experience" }. Never invent. */
-  var PROOF = [];
+  var PROOF = [
+    { value: "100+", label: "years of combined campaign experience" },
+    { value: "50", label: "states we've worked in, plus Canada and the Caribbean" }
+  ];
+  var PROOF_NOTE = "National, state and regional experts, with staff in South Carolina, Iowa, Nevada, Virginia, Washington, D.C., and points in between.";
 
-  function ProofBand() {
+  function ProofBand(p) {
     if (!PROOF.length) return null;
-    return h(Band, { label: "By the numbers" },
-      h("ul", { className: "proof" }, PROOF.map(function (x) {
-        return h("li", { key: x.label }, h("strong", null, x.value), h("span", null, x.label));
-      })));
+    return h(Band, { label: "Who's behind the work", alt: p && p.alt },
+      h("div", { className: "proof-wrap" },
+        h("h2", { className: "proof-title" }, (p && p.title) || "Who's behind the work"),
+        h("ul", { className: "proof" },
+          PROOF.map(function (x) {
+            return h("li", { key: x.label }, h("strong", null, x.value), h("span", null, x.label));
+          }),
+          h("li", { className: "proof-note" }, h("span", null, PROOF_NOTE)))));
   }
 
   /* ---- Free 2028 early-state briefing (give first) ----------------------- */

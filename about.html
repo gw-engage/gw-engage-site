@@ -26,7 +26,7 @@
     { icon: "diamond", title: "Issues, never candidates", body: "We work on issues and understanding. We don't run campaigns to elect anyone." },
     { icon: "layers", title: "Happy in the background", body: "A lot of our work runs under an agency's name. We're there to make you look good." },
     { icon: "shield-check", title: "Certified and current", body: "Every buyer is certified on the platforms we use, and our research team keeps an eye on what's next." },
-    { icon: "clock", title: "On your working hours", body: "Our team is spread across the U.S., so you'll get answers during your working day." }
+    { icon: "clock", title: "On your working hours", body: "Our team is spread across the country, from South Carolina and Iowa to Nevada, Virginia and Washington, D.C., so you'll get answers during your working day." }
   ];
   var faqs = [
     { q: "Who do you work with?", a: "Public affairs and PR agencies and consultants are our core partners. We also work directly with businesses, trade groups and nonprofits." },
@@ -51,7 +51,9 @@
 
       h(S.Band, { label: "A note from us" }, h(S.FounderNote)),
 
-      h(S.Band, { alt: true, label: "What you can count on" },
+      h(S.ProofBand, { alt: true }),
+
+      h(S.Band, { label: "What you can count on" },
         h("div", { className: "split" },
           h(G.SectionHeader, { title: "What you can count on" }),
           h("ul", { className: "principles" }, principles.map(function (p) {
@@ -60,7 +62,7 @@
               h("p", null, p.body));
           })))),
 
-      h(S.Band, { id: "faq", label: "Questions" },
+      h(S.Band, { id: "faq", alt: true, label: "Questions" },
         h("div", { className: "faq" },
           h(G.SectionHeader, { title: "What agencies ask us first" }),
           h(G.Accordion, { items: faqs, defaultOpen: 0 }))),

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Contact · gw | engage</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Start a conversation with gw | engage.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="bundle.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div id="root">
+  <div class="boot"><h1>Start a conversation</h1></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="bundle.js"></script>
+<script src="site.js"></script>
+<script>
+(function () {
+  var S = window.Site, h = S.h, G = S.G;
+
+  function Contact() {
+    return h(S.Shell, { active: "contact" },
+      h(S.Band, { label: "Start a conversation" },
+        h("div", { className: "contact" },
+          h("div", { className: "contact-aside" },
+            h(G.Eyebrow, null, "Start a conversation"),
+            h("h1", { className: "intro-title" }, h("span", { className: "lt" }, "Tell us what you"), " ", h("span", { className: "bd" }, "need to achieve.")),
+            h("p", null, "Share the objective, the audience and the timing. A member of our planning team will follow up with questions, then a recommendation."),
+            h("p", null, "Working on something confidential? Keep it high-level here and we'll set up a call."),
+            h("div", { className: "contact-art", "aria-hidden": "true" }, h(S.Lattice, { variant: "select", cols: 9, rows: 6 }))),
+          h(S.ContactForm))));
+  }
+  S.render(h(Contact));
+
+})();
+</script>
+</body>
+</html>

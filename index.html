@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>gw | engage</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="gw | engage is a media planning and buying partner for public affairs and PR agencies, businesses, trade groups and nonprofits.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="bundle.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div id="root">
+  <div class="boot"><h1>gw | engage</h1></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="bundle.js"></script>
+<script src="site.js"></script>
+<script>
+(function () {
+  var S = window.Site, h = S.h, G = S.G;
+
+  var pillars = [
+    { k: "Find", title: "The right audience", body: "Polling, research and survey data show who matters and where they are." },
+    { k: "Reach", title: "Every screen they use", body: "Cross-screen plans, bought in-house and optimized every day." },
+    { k: "Prove", title: "What actually changed", body: "Survey-measured lift and a weekly report you can hand to a client." }
+  ];
+  var products = [
+    { variant: "reach", name: "Primary Impact", tag: "Maximum reach, when it matters most.", href: "primary-suite.html#impact" },
+    { variant: "influence", name: "Primary Influence", tag: "Reach the people who move issues.", href: "primary-suite.html#influence" },
+    { variant: "persuasion", name: "Primary Persuasion", tag: "Change the conversation, and prove it.", href: "primary-suite.html#persuasion" }
+  ];
+  var who = [
+    { icon: "users", title: "Agencies and consultants", body: "Public affairs and PR firms. Our core partners.", core: true },
+    { icon: "building", title: "Businesses", body: "Corporate affairs and reputation teams." },
+    { icon: "layers", title: "Trade groups", body: "Associations and coalitions." },
+    { icon: "shield-check", title: "Nonprofits", body: "Issue and advocacy organizations." }
+  ];
+  var steps = [
+    { title: "Research", body: "We start with your objective, then find where your audience is." },
+    { title: "Plan", body: "A cross-screen plan, with the reasoning written down." },
+    { title: "Deliver", body: "Bought in-house and optimized every day." },
+    { title: "Report", body: "A weekly report in plain language, ready for your client." }
+  ];
+
+  function Home() {
+    return h(S.Shell, { active: "home" },
+      h("div", { className: "band hero-band" },
+        h(G.Hero, {
+          eyebrow: "Paid media for public affairs and PR",
+          lead: "Reach the people",
+          title: "who decide the outcome.",
+          body: "We plan and buy paid media for agencies, businesses, trade groups and nonprofits. You bring the objective. We find the audience.",
+          primary: { label: "Start a conversation", href: "contact.html" },
+          secondary: { label: "See what we do", href: "services.html" },
+          aside: h(S.AudienceField, { caption: "Survey data and custom AI models pick the right people out of the crowd." })
+        })),
+
+      h(S.Band, { label: "What we do" },
+        h(G.SectionHeader, { eyebrow: "What we do", title: "Full-service paid media, from research to results" }),
+        h("ul", { className: "pillars" }, pillars.map(function (p) {
+          return h("li", { key: p.k, className: "pillar" },
+            h("span", { className: "pillar-k" }, p.k),
+            h("h3", null, p.title),
+            h("p", null, p.body));
+        })),
+        h("div", { className: "row-end" }, h(G.TextLink, { href: "services.html" }, "All services and channels")),
+        h(S.PartnerStrip, { compact: true, label: "Certified on the platforms we buy" })),
+
+      h(S.Band, { navy: true, label: "The Primary Suite" },
+        h("div", { className: "navy-split" },
+          h("div", { className: "navy-copy" },
+            h(G.Eyebrow, { inverse: true }, "The Primary Suite"),
+            h("h2", null, "Built for the 2028 primaries"),
+            h("p", null, "Our own survey data trains custom AI models that value every impression before it's bought. Three products, one for each goal."),
+            h(G.Button, { variant: "inverse", href: "primary-suite.html", icon: "arrow-right" }, "How it works")),
+          h("ul", { className: "prod-links" }, products.map(function (p) {
+            return h("li", { key: p.name },
+              h("a", { href: p.href },
+                h("span", { className: "prod-art", "aria-hidden": "true" }, h(S.Lattice, { variant: p.variant, cols: 6, rows: 5, onDark: true })),
+                h("span", null, h("span", { className: "prod-name" }, p.name), h("span", { className: "prod-tag" }, p.tag)),
+                h(G.Icon, { name: "arrow-right" })));
+          })))),
+
+      h(S.Band, { alt: true, label: "Who we work with" },
+        h("div", { className: "split" },
+          h(G.SectionHeader, {
+            eyebrow: "Who we work with",
+            title: "Built for agencies. Open to anyone with an issue.",
+            body: "We plan and buy the media. Strategy, message and creative stay with you."
+          }),
+          h("ul", { className: "who" }, who.map(function (w) {
+            return h("li", { key: w.title, className: w.core ? "core" : "" },
+              h(G.Icon, { name: w.icon, size: 24 }),
+              h("strong", null, w.title),
+              h("span", null, w.body));
+          })))),
+
+      h(S.Band, { label: "How we work" },
+        h(G.DiamondDivider, { count: 3, align: "left" }),
+        h(G.SectionHeader, { eyebrow: "How we work", title: "We listen first", body: "Four steps, so you always know where things stand." }),
+        h(G.Steps, { items: steps })),
+
+      h(S.ClosingCTA, { tight: true }));
+  }
+  S.render(h(Home));
+
+})();
+</script>
+</body>
+</html>

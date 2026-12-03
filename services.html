@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Services · gw | engage</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Research, planning, buying, measurement and reporting for paid media.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="bundle.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div id="root">
+  <div class="boot"><h1>Services</h1></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="bundle.js"></script>
+<script src="site.js"></script>
+<script>
+(function () {
+  var S = window.Site, h = S.h, G = S.G;
+
+  var services = [
+    { icon: "chart-bar", title: "Audience research", body: "Polling, online focus groups and analytics show where your audience is and how to reach them." },
+    { icon: "layers", title: "Cross-screen planning", body: "One plan across screens, built on Nielsen and comScore data, brand-safe and timed to your audience." },
+    { icon: "target", title: "In-house buying", body: "Our own team buys across multiple DSPs with preferred supply, and optimizes every campaign daily." },
+    { icon: "chart-line", title: "Measurement and lift", body: "ACR data shows what ran. Exposed and unexposed surveys show what changed." },
+    { icon: "document", title: "Weekly reporting", body: "A plain-language report every week, ready to pass to clients, funders and partners." },
+    { icon: "users", title: "Agency partnership", body: "We work as an extension of your media team: shaping the plan with you and answering digital questions as they come up." }
+  ];
+  var channels = [
+    { icon: "tv", title: "Connected and linear TV", body: "Premium publishers, live sports and addressable CTV." },
+    { icon: "smartphone", title: "YouTube", body: "On TV screens as part of a CTV buy, or on every device." },
+    { icon: "globe", title: "Online video", body: "Programmatic and direct, brand-safe, with frequency in balance." },
+    { icon: "audio", title: "Audio", body: "Streaming radio, music, podcasts and local stations." },
+    { icon: "article", title: "Display and mobile", body: "Viewable display and high-attention mobile formats." },
+    { icon: "users", title: "Social", body: "Custom audiences, with issue-ad verification handled." },
+    { icon: "search", title: "Search", body: "Your message when people look for the issue." },
+    { icon: "billboard", title: "Out-of-home", body: "Placements on the routes your audience travels." }
+  ];
+
+  function Services() {
+    return h(S.Shell, { active: "services" },
+      h(S.PageIntro, {
+        eyebrow: "Services",
+        lead: "Full-service paid media,",
+        title: "from research to results.",
+        body: "You bring the strategy, message and creative. We handle research, planning, buying, measurement and reporting. Take all of it or any part.",
+        aside: h(S.Lattice, { variant: "columns", cols: 10, rows: 12, label: "Diamonds arranged in orderly colored columns, standing for structured coverage across screens." })
+      }),
+
+      h(S.Band, { label: "What we do" },
+        h("div", { className: "grid-3" }, services.map(function (c) {
+          return h(G.Card, { key: c.title, icon: c.icon, title: c.title }, c.body);
+        }))),
+
+      h(S.Band, { id: "channels", alt: true, label: "Channels" },
+        h(G.SectionHeader, { eyebrow: "Channels", title: "Every screen your audience uses", body: "Planned together as one buy, programmatic and direct, so the message stays consistent." }),
+        h("ul", { className: "channels" }, channels.map(function (c) {
+          return h("li", { key: c.title, className: "channel" },
+            h("span", { className: "channel-icon" }, h(G.Icon, { name: c.icon, size: 32 })),
+            h("div", { className: "channel-text" }, h("h3", null, c.title), h("p", null, c.body)));
+        })),
+        h(S.PartnerStrip, null)),
+
+      h(S.Band, { navy: true, label: "The Primary Suite" },
+        h("div", { className: "navy-split" },
+          h("div", { className: "navy-copy" },
+            h(G.Eyebrow, { inverse: true }, "The Primary Suite"),
+            h("h2", null, "Survey data and custom AI, for the 2028 primaries"),
+            h("p", null, "Three products that value every impression before it's bought."),
+            h(G.Button, { variant: "inverse", href: "primary-suite.html", icon: "arrow-right" }, "Explore the Primary Suite")),
+          h("div", { className: "navy-art", "aria-hidden": "true" }, h(S.Lattice, { variant: "select", cols: 12, rows: 9, onDark: true })))),
+
+      h(S.ClosingCTA, null));
+  }
+  S.render(h(Services));
+
+})();
+</script>
+</body>
+</html>

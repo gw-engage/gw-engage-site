@@ -73,7 +73,6 @@
   function Signature() {
     return FOUNDER.name
       ? h("p", { className: "note-sig" },
-          h("span", { className: "sig-script", "aria-hidden": "true" }, FOUNDER.name),
           h("strong", null, FOUNDER.name), FOUNDER.title ? h("span", null, FOUNDER.title) : null)
       : h("p", { className: "note-sig" }, h("strong", null, "The ", h("span", { className: "gwe-brand-name" }, "gw | engage"), " team"));
   }

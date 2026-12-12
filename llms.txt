@@ -1,0 +1,51 @@
+# gw | engage
+
+> gw | engage plans and buys paid media for public affairs and PR agencies, businesses, trade groups and nonprofits. We work on issues, policy and reputation, never candidates. The name is written in lowercase: "gw | engage".
+
+gw | engage is a media planning and buying partner. Clients and their agencies bring the strategy, message and creative; we handle the media: audience research, planning, buying, measurement and weekly reporting. Much of our work runs white-label under the agency's name.
+
+## Who we work with
+- Public affairs and PR agencies and consultants (our core partners)
+- Businesses, trade groups and nonprofits, directly
+
+## What we do
+- Audience research: polling, online focus groups and analytics show where an audience spends time and what reaches them.
+- Cross-screen planning: one plan across every screen, built on Nielsen and comScore data, with the reasoning written down.
+- In-house buying: our own team buys across several major buying platforms with preferred inventory, and checks every program daily.
+- Measurement and lift: TV viewing data shows what ran; surveys of people who did and didn't see the ads show what changed.
+- Weekly reporting: a plain-language report every week that clients can forward to their own clients, funders and partners.
+- Agency partnership: we work as an extension of an agency's media team.
+
+## Channels
+Connected and linear TV, YouTube, online video, audio, display and mobile, social, search and out-of-home, bought programmatically and direct.
+
+## The Primary Suite (2028 early primary states)
+Paid media that reaches the most engaged people in the early 2028 primary states, using our own survey data and custom AI models. Every product uses real survey data to check the audience, train the model and measure what moved.
+- Primary Impact: broad reach and frequency among people surveys confirm plan to take part in the 2028 primaries.
+- Primary Influence: weights the buy toward the people with the most pull on an issue, starting from audiences scored for likely influence.
+- Primary Persuasion: predicts who is open to moving on an issue, buys toward them, and measures how far opinion moved.
+
+A free 2028 early-state briefing (a short guide to reaching engaged audiences in the early primary states, and when to start planning) is available on request through the contact page.
+
+## What we don't do
+- We don't run campaigns to elect any party or candidate.
+- We don't create ads or set strategy.
+
+## Team
+- Mark Langgin, CEO
+- More than 100 years of combined campaign experience. We have worked in all 50 states, plus Canada and the Caribbean.
+- National, state and regional experts, with staff in South Carolina, Iowa, Nevada, Virginia, Washington, D.C., and points in between.
+
+## Company and contact
+- Legal entity: Greenwood Media Services LLC, doing business as gw | engage
+- Start a conversation: https://gw-engage.github.io/gw-engage-site/contact.html
+- Email: info@greenandwoodmedia.com
+- Mail: gw | engage, 2643 Beaver Avenue, PMB 335, Des Moines, IA 50310
+
+## Key pages
+- [Home](https://gw-engage.github.io/gw-engage-site/): what gw | engage does and who it works with
+- [Services](https://gw-engage.github.io/gw-engage-site/services.html): research, planning, buying, measurement, reporting and channels
+- [Primary Suite](https://gw-engage.github.io/gw-engage-site/primary-suite.html): paid media for the 2028 early primary states
+- [About and FAQ](https://gw-engage.github.io/gw-engage-site/about.html): the team, what to expect, and common questions
+- [Contact](https://gw-engage.github.io/gw-engage-site/contact.html): tell us what you're working on
+- [Privacy notice](https://gw-engage.github.io/gw-engage-site/privacy.html)

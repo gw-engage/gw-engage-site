@@ -33,7 +33,7 @@
   }
 
   function Band(p) {
-    var cls = p.navy ? "band band-navy" : p.alt ? "band band-alt" : "band";
+    var cls = p.navy ? "band band-navy" : p.mist ? "band band-mist" : p.alt ? "band band-alt" : "band";
     return h("section", { id: p.id, className: cls, "aria-label": p.label },
       h("div", { className: p.tight ? "wrap wrap-tight" : "wrap" }, p.children));
   }
@@ -51,7 +51,7 @@
   }
 
   function ClosingCTA(p) {
-    return h(Band, { label: "Start a conversation", tight: p.tight },
+    return h(Band, { label: "Start a conversation", mist: true },
       h(G.CTABanner, {
         title: p.title || "Have an issue that needs the right audience?",
         body: p.body || "Tell us what you're working on. We'll listen first, then come back with questions.",

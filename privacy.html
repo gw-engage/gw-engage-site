@@ -68,13 +68,13 @@
 
   function Privacy() {
     return h(S.Shell, { active: "privacy" },
-      h(S.Band, { label: "Privacy notice" },
+      h(S.Band, { alt: true, label: "Privacy notice" },
         h("div", { className: "legal-intro" },
           h(G.Eyebrow, null, "Privacy notice"),
           h("h1", { className: "intro-title" }, h("span", { className: "lt" }, "How we handle"), " ", h("span", { className: "bd" }, "personal information.")),
           h("p", { className: "legal-meta" }, "Last updated ", "December 1, 2026", ". Draft for legal review; not yet in effect."))),
 
-      h(S.Band, { label: "Notice text", tight: true },
+      h(S.Band, { label: "Notice text" },
         h("div", { className: "legal" },
           h("nav", { className: "legal-toc", "aria-label": "On this page" },
             h("p", { className: "legal-toc-h" }, "On this page"),

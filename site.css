@@ -415,3 +415,17 @@ section[id], div[id] { scroll-margin-top: 92px; }
 
 /* Honeypot: off-screen, hidden from people and screen readers */
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Fuller grounds (Dec 12 pass): tinted intros, mist closing band, tighter rhythm */
+.wrap { padding-block: var(--space-24); }
+.wrap-tight { padding-block: 0 var(--space-24); }
+/* Tint derived from the palette: mist at 40% on white */
+:root { --surface-tint: #e4f1f0; --surface-tint: color-mix(in srgb, var(--mist) 40%, #fff); }
+.band-alt, .hero-band, .intro-band { background: var(--surface-tint); border-bottom: 0; }
+.band-alt .partner, .band-alt .feature-spec { background: var(--surface); }
+.band-mist { background: var(--mist); }
+.band-alt .form, .band-alt .moat, .band-alt .suite-system { background: var(--surface); }
+@media (max-width: 860px) {
+  .wrap { padding-block: 56px; }
+  .wrap-tight { padding-block: 0 56px; }
+}

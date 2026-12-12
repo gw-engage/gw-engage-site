@@ -91,7 +91,7 @@
         aside: h(S.Photo, { id: "microphone", eager: true })
       }),
 
-      h(S.Band, { id: "how", alt: true, label: "How it works" },
+      h(S.Band, { id: "how", label: "How it works" },
         h(G.SectionHeader, { title: "How it works", body: "Most media buys rent someone else's audience lists. Ours start with real answers from real people." }),
         h("ol", { className: "flow" }, flow.map(function (f, i) {
           return h("li", { key: f.k },
@@ -102,7 +102,7 @@
         })),
         h("div", { className: "flow-loop" }, h(G.Icon, { name: "arrow-left", size: 20 }), "What we learn goes back into the model, so it keeps improving while the program runs.")),
 
-      h(S.Band, { label: "Three products" },
+      h(S.Band, { alt: true, label: "Three products" },
         h(G.SectionHeader, { title: "Three ways to use it", body: "Each one is tuned for a different goal. Tell us what you're after and we'll help you pick." }),
         h("div", { className: "features" }, products.map(function (p, i) { return h(Feature, Object.assign({ key: p.id, flip: i % 2 === 1 }, p)); })),
         h("ul", { className: "includes" },
@@ -111,7 +111,7 @@
             return h("li", { key: x.title }, h("div", { className: "principle-head" }, h("span", null, x.title)), h("p", null, x.body));
           }))),
 
-      h(S.Band, { alt: true, label: "Compared with a typical buy" },
+      h(S.Band, { label: "Compared with a typical buy" },
         h("div", { className: "moat" },
           h("div", { className: "moat-head" },
             h("h2", null, "How this differs from a typical buy"),
@@ -123,7 +123,7 @@
                 return h("tr", { key: r[0] }, h("th", { scope: "row" }, r[0]), h("td", null, r[1]), h("td", { className: "is-ours" }, r[2]));
               })))))),
 
-      h(S.Band, { label: "Who you'll reach" },
+      h(S.Band, { alt: true, label: "Who you'll reach" },
         h(S.PhotoFeature, {
           photo: "neighbors",
           eyebrow: "Who you'll reach",

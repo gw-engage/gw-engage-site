@@ -429,3 +429,17 @@ section[id], div[id] { scroll-margin-top: 92px; }
   .wrap { padding-block: 56px; }
   .wrap-tight { padding-block: 0 56px; }
 }
+
+/* CEO note: photo beside the letter, script signature */
+.note-layout { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--space-12); align-items: stretch; }
+.note-layout .note { max-width: none; }
+.note-photo { margin: 0; min-height: 0; }
+.note-photo img { display: block; width: 100%; height: 100%; min-height: 360px; object-fit: cover; object-position: 66% 35%; background: var(--surface-alt); }
+.note-sig .sig-script { font-family: "Herr Von Muellerhoff", "Brush Script MT", cursive; font-size: 64px; line-height: 1; font-weight: 400; color: var(--navy); margin: 0 0 6px -4px; letter-spacing: 0; }
+.note-short .note-sig .sig-script { font-size: 52px; }
+@media (max-width: 860px) {
+  .note-layout { grid-template-columns: 1fr; gap: var(--space-6); }
+  .note-photo { order: -1; }
+  .note-photo img { height: auto; min-height: 0; aspect-ratio: 1 / 1; max-width: 420px; }
+  .note-sig .sig-script { font-size: 52px; }
+}

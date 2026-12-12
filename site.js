@@ -62,7 +62,7 @@
   /* ---- Founder note ------------------------------------------------------
      Signed by a named person once FOUNDER.name is filled in; until then it
      is signed by the team. Keep the title free of any parent-company tie. */
-  var FOUNDER = { name: "Mark Langgin", title: "CEO" };
+  var FOUNDER = { name: "Mark Langgin", title: "CEO", photo: "assets/photos/mark-langgin.jpg" };
 
   var NOTE = [
     "Most people who read this page do what we used to do: take an issue someone cares about and work out how to get it heard. It's hard work, usually on a deadline, for a client who wants to know it worked.",
@@ -72,16 +72,25 @@
 
   function Signature() {
     return FOUNDER.name
-      ? h("p", { className: "note-sig" }, h("strong", null, FOUNDER.name), FOUNDER.title ? h("span", null, FOUNDER.title) : null)
+      ? h("p", { className: "note-sig" },
+          h("span", { className: "sig-script", "aria-hidden": "true" }, FOUNDER.name),
+          h("strong", null, FOUNDER.name), FOUNDER.title ? h("span", null, FOUNDER.title) : null)
       : h("p", { className: "note-sig" }, h("strong", null, "The ", h("span", { className: "gwe-brand-name" }, "gw | engage"), " team"));
   }
 
   function FounderNote(p) {
-    var paras = p && p.short ? [NOTE[1]] : NOTE;
-    return h("figure", { className: "note" + (p && p.short ? " note-short" : "") },
+    var short = p && p.short;
+    var paras = short ? [NOTE[1]] : NOTE;
+    var note = h("figure", { className: "note" + (short ? " note-short" : "") },
       h("blockquote", null, paras.map(function (t, i) { return h("p", { key: i }, t); })),
       h("figcaption", null, h(Signature)),
-      p && p.short ? h(G.TextLink, { href: "about.html" }, "Read the full note") : null);
+      short ? h(G.TextLink, { href: "about.html" }, "Read the full note") : null);
+    if (short || !FOUNDER.photo) return note;
+    return h("div", { className: "note-layout" },
+      note,
+      h("div", { className: "note-photo" },
+        h("img", { src: FOUNDER.photo, width: 900, height: 899, loading: "lazy", decoding: "async",
+          alt: FOUNDER.name + ", " + FOUNDER.title + " of gw | engage" })));
   }
 
   /* ---- Proof in numbers ---------------------------------------------------

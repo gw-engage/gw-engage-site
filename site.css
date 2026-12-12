@@ -412,3 +412,6 @@ section[id], div[id] { scroll-margin-top: 92px; }
   .photo-feature-panel h2 { font-size: 26px; line-height: 32px; }
   .intro-aside .photo img, .intro-aside .photo-pending { aspect-ratio: 16 / 10; }
 }
+
+/* Honeypot: off-screen, hidden from people and screen readers */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

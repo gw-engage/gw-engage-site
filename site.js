@@ -230,15 +230,29 @@
   }
 
   /* ---- Lead submission -------------------------------------------------
-     TEST_MODE: nothing is sent or stored anywhere. submitLead() waits a
-     moment and reports success so people can try the full flow.
-     To connect the CRM later: set TEST_MODE to false and replace the body
-     of sendToCrm() with the CRM's API call or form endpoint. The payload
-     shape below is what the CRM will receive. */
-  var TEST_MODE = true;
+     Submissions go to a Zapier catch hook ("gw | engage website leads"),
+     which posts them to the #gwe-leads Slack channel.
+     LEAD_WEBHOOK_URL is a public catch URL by design: anyone can see it in
+     this file. Spam defenses: a hidden honeypot field (bots fill it, people
+     don't), a minimum fill time, and the Zap's own filter, which drops any
+     submission that fails the same checks.
+     While LEAD_WEBHOOK_URL is empty the form runs in TEST_MODE: nothing is
+     sent, and success is simulated (include #fail to see the error state). */
+  var LEAD_WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/9820153/71EDtPWnNV2AIK6u/";
+  var TEST_MODE = !LEAD_WEBHOOK_URL;
+  var MIN_FILL_MS = 3000;
 
   function sendToCrm(payload) {
-    return Promise.reject(new Error("CRM endpoint not configured yet."));
+    /* Form-encoded, so the browser sends it without a CORS preflight. */
+    var body = new URLSearchParams();
+    Object.keys(payload).forEach(function (k) { if (payload[k] != null) body.append(k, String(payload[k])); });
+    return fetch(LEAD_WEBHOOK_URL, { method: "POST", body: body, mode: "cors", credentials: "omit" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("The server said " + r.status + ".");
+        return { ok: true };
+      }, function () {
+        throw new Error("We couldn't reach our server. Check your connection.");
+      });
   }
 
   function submitLead(payload) {
@@ -252,7 +266,23 @@
   }
 
   var INQUIRY_TYPES = ["2028 early-state briefing", "Primary Suite (2028 primaries)", "Public affairs program", "PR initiative", "Corporate reputation", "Nonprofit or association initiative", "Not sure yet"];
-  var EMPTY = { name: "", organization: "", email: "", inquiryType: "", message: "" };
+  var STATES = ["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","District of Columbia","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming","Outside the U.S."];
+  /* Field names follow the Salesforce Lead object (standard API names, plus
+     proposed custom fields ending in __c), so a later Salesforce connection
+     can map them one to one. Lengths match Salesforce's field limits.
+     See salesforce-lead-mapping.md in the project folder. */
+  var EMPTY = { firstName: "", lastName: "", company: "", title: "", email: "", state: "", inquiryType: "", message: "" };
+  var MAX = { firstName: 40, lastName: 80, company: 255, title: 128, email: 80, message: 5000 };
+
+  function attribution() {
+    var a = {};
+    try {
+      var q = new URLSearchParams(window.location.search);
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) { var v = q.get(k); if (v) a[k] = v.slice(0, 255); });
+      if (document.referrer && document.referrer.indexOf(window.location.host) === -1) a.referrer = document.referrer.slice(0, 255);
+    } catch (e) {}
+    return a;
+  }
 
   function initialValues() {
     var v = Object.assign({}, EMPTY);
@@ -266,8 +296,9 @@
 
   function validate(v) {
     var e = {};
-    if (!v.name.trim()) e.name = "Enter your name.";
-    if (!v.organization.trim()) e.organization = "Enter your organization.";
+    if (!v.firstName.trim()) e.firstName = "Enter your first name.";
+    if (!v.lastName.trim()) e.lastName = "Enter your last name.";
+    if (!v.company.trim()) e.company = "Enter your organization.";
     if (!v.email.trim()) e.email = "Enter your work email.";
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) e.email = "Enter an email address like name@agency.com.";
     return e;
@@ -279,6 +310,8 @@
     var ss = useState("idle"), status = ss[0], setStatus = ss[1]; /* idle | sending | sent | failed */
     var sp = useState(null), last = sp[0], setLast = sp[1];
     var sf = useState(""), failure = sf[0], setFailure = sf[1];
+    var openedAt = React.useRef(Date.now());
+    var trap = React.useRef(null);
 
     function field(key) {
       return function (ev) {
@@ -292,19 +325,40 @@
       var e = validate(values);
       setErrors(e);
       if (Object.keys(e).length) {
-        var first = document.getElementById("c-" + (e.name ? "name" : e.organization ? "org" : "email"));
+        var order = [["firstName", "first"], ["lastName", "last"], ["company", "org"], ["email", "email"]];
+        var hit = order.filter(function (o) { return e[o[0]]; })[0];
+        var first = hit ? document.getElementById("c-" + hit[1]) : null;
         if (first) first.focus();
         return;
       }
+      var elapsed = Date.now() - openedAt.current;
+      var honeypot = trap.current ? trap.current.value : "";
+      if (honeypot || elapsed < MIN_FILL_MS) {
+        /* Probably a bot: act as if it worked, send nothing. */
+        setLast(null); setStatus("sent");
+        return;
+      }
+      var att = attribution();
       var payload = {
-        name: values.name.trim(),
-        organization: values.organization.trim(),
-        email: values.email.trim(),
-        inquiryType: values.inquiryType || null,
-        message: values.message.trim(),
-        source: "gw-engage-website",
-        page: "contact",
-        submittedAt: new Date().toISOString()
+        FirstName: values.firstName.trim().slice(0, MAX.firstName),
+        LastName: values.lastName.trim().slice(0, MAX.lastName),
+        Company: values.company.trim().slice(0, MAX.company),
+        Title: values.title.trim().slice(0, MAX.title) || null,
+        Email: values.email.trim().slice(0, MAX.email),
+        State: values.state || null,
+        Inquiry_Type__c: values.inquiryType || null,
+        Description: values.message.trim().slice(0, MAX.message) || null,
+        LeadSource: "Website",
+        Lead_Source_Detail__c: "gw | engage contact form",
+        UTM_Source__c: att.utm_source || null,
+        UTM_Medium__c: att.utm_medium || null,
+        UTM_Campaign__c: att.utm_campaign || null,
+        UTM_Content__c: att.utm_content || null,
+        UTM_Term__c: att.utm_term || null,
+        Referrer__c: att.referrer || null,
+        Form_Submitted_At__c: new Date().toISOString(),
+        fill_seconds: Math.round(elapsed / 1000),
+        website: ""
       };
       setStatus("sending");
       submitLead(payload).then(function () {
@@ -320,8 +374,8 @@
       return h("div", { className: "form form-done", "aria-live": "polite" },
         h(G.Callout, { tone: "success", title: "Thanks, we've got it", className: "full" },
           "Someone from our planning team will follow up with questions, then a recommendation."),
-        TEST_MODE ? h(G.Callout, { tone: "note", title: "Test mode: nothing was sent or saved", className: "full" },
-          h("p", { className: "test-copy" }, "Once the CRM is connected, this is the record it will receive:"),
+        TEST_MODE && last ? h(G.Callout, { tone: "note", title: "Test mode: nothing was sent or saved", className: "full" },
+          h("p", { className: "test-copy" }, "Once the form is connected, this is the record it will send:"),
           h("pre", { className: "payload" }, JSON.stringify(last, null, 2))) : null,
         h("div", { className: "form-actions" },
           h(G.Button, { variant: "secondary", iconLeft: "arrow-left", onClick: reset }, "Send another")));
@@ -330,12 +384,18 @@
     return h("form", { className: "form", onSubmit: onSubmit, noValidate: true },
       TEST_MODE ? h(G.Callout, { tone: "note", title: "Test mode", className: "full" },
         "Submissions aren't sent or stored yet. Try it freely. To see the error message, include #fail in your message.") : null,
-      h(G.TextField, { id: "c-name", name: "name", label: "Name", required: true, placeholder: "Your name", value: values.name, onChange: field("name"), error: errors.name }),
-      h(G.TextField, { id: "c-org", name: "organization", label: "Organization", required: true, placeholder: "Agency, company or nonprofit", value: values.organization, onChange: field("organization"), error: errors.organization }),
-      h(G.TextField, { id: "c-email", name: "email", type: "email", label: "Work email", required: true, placeholder: "name@organization.com", className: "full", value: values.email, onChange: field("email"), error: errors.email }),
+      h("div", { className: "hp", "aria-hidden": "true" },
+        h("label", { htmlFor: "c-website" }, "Leave this empty"),
+        h("input", { id: "c-website", name: "website", type: "text", tabIndex: -1, autoComplete: "off", ref: trap })),
+      h(G.TextField, { id: "c-first", name: "firstName", label: "First name", required: true, autoComplete: "given-name", maxLength: MAX.firstName, value: values.firstName, onChange: field("firstName"), error: errors.firstName }),
+      h(G.TextField, { id: "c-last", name: "lastName", label: "Last name", required: true, autoComplete: "family-name", maxLength: MAX.lastName, value: values.lastName, onChange: field("lastName"), error: errors.lastName }),
+      h(G.TextField, { id: "c-org", name: "company", label: "Organization", required: true, autoComplete: "organization", maxLength: MAX.company, placeholder: "Agency, company or nonprofit", value: values.company, onChange: field("company"), error: errors.company }),
+      h(G.TextField, { id: "c-title", name: "title", label: "Job title", autoComplete: "organization-title", maxLength: MAX.title, value: values.title, onChange: field("title") }),
+      h(G.TextField, { id: "c-email", name: "email", type: "email", label: "Work email", required: true, autoComplete: "email", maxLength: MAX.email, placeholder: "name@organization.com", value: values.email, onChange: field("email"), error: errors.email }),
+      h(G.Select, { id: "c-state", name: "state", label: "State", placeholder: "Choose one", options: STATES, value: values.state, onChange: field("state") }),
       h(G.Select, { id: "c-type", name: "inquiryType", label: "What are you working on?", placeholder: "Choose one", className: "full",
         options: INQUIRY_TYPES, value: values.inquiryType, onChange: field("inquiryType") }),
-      h(G.TextField, { id: "c-msg", name: "message", label: "Objective and timing", multiline: true, rows: 5, className: "full",
+      h(G.TextField, { id: "c-msg", name: "message", label: "Objective and timing", multiline: true, rows: 5, className: "full", maxLength: MAX.message,
         hint: "A few lines is plenty. What's the issue, who do you need to reach, and by when?", value: values.message, onChange: field("message") }),
       status === "failed" ? h(G.Callout, { tone: "warning", title: "Your message didn't go through", className: "full" },
         failure + " Your entries are still here, so you can try again.") : null,

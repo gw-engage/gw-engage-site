@@ -38,14 +38,14 @@ A free 2028 early-state briefing (a short guide to reaching engaged audiences in
 
 ## Company and contact
 - Legal entity: Greenwood Media Services LLC, doing business as gw | engage
-- Start a conversation: https://gw-engage.github.io/gw-engage-site/contact.html
+- Start a conversation: https://gwengage.com/contact.html
 - Email: info@greenandwoodmedia.com
 - Mail: gw | engage, 2643 Beaver Avenue, PMB 335, Des Moines, IA 50310
 
 ## Key pages
-- [Home](https://gw-engage.github.io/gw-engage-site/): what gw | engage does and who it works with
-- [Services](https://gw-engage.github.io/gw-engage-site/services.html): research, planning, buying, measurement, reporting and channels
-- [Primary Suite](https://gw-engage.github.io/gw-engage-site/primary-suite.html): paid media for the 2028 early primary states
-- [About and FAQ](https://gw-engage.github.io/gw-engage-site/about.html): the team, what to expect, and common questions
-- [Contact](https://gw-engage.github.io/gw-engage-site/contact.html): tell us what you're working on
-- [Privacy notice](https://gw-engage.github.io/gw-engage-site/privacy.html)
+- [Home](https://gwengage.com/): what gw | engage does and who it works with
+- [Services](https://gwengage.com/services.html): research, planning, buying, measurement, reporting and channels
+- [Primary Suite](https://gwengage.com/primary-suite.html): paid media for the 2028 early primary states
+- [About and FAQ](https://gwengage.com/about.html): the team, what to expect, and common questions
+- [Contact](https://gwengage.com/contact.html): tell us what you're working on
+- [Privacy notice](https://gwengage.com/privacy.html)

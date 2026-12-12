@@ -1,0 +1,36 @@
+/* Generated from the gw | engage design system tokens.json (v1.0, Dec 12, 2026). Do not edit by hand. */
+:root {
+  --navy: #22264e;
+  --green: #5daf8d;
+  --green-text: #2f7a5f;
+  --sage: #95c395;
+  --lime: #ccdc95;
+  --teal: #7ebfbf;
+  --mist: #bcdbd9;
+  --surface: #ffffff;
+  --surface-alt: #eef3f3;
+  --muted: #5c6080;
+  --navy-hover: #353a6b;
+  --line: #d9dbe3;
+  --line-strong: #7a7e99;
+  --focus: #2f7a5f;
+  --danger: #b42318;
+  --warning-bg: #f7e9ec;
+  --line-inverse: #43476d;
+  --focus-inverse: #ccdc95;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --shadow-hover: 0 8px 24px rgba(34, 38, 78, 0.08);
+  --font-sans: "Barlow", "DIN Next", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}

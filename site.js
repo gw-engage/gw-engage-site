@@ -3,7 +3,6 @@
    then a short inline script that renders its own content with Site.Shell. */
 (function () {
   var G = window.GWEngage, h = React.createElement, useState = React.useState;
-  var LOGO = "assets/gw-engage-logo.png";
 
   var NAV = [
     { key: "services", label: "Services", href: "services.html" },
@@ -16,13 +15,12 @@
     return h(React.Fragment, null,
       h("div", { className: "site-header" },
         h(G.NavBar, {
-          logoSrc: LOGO, homeHref: "index.html",
+          homeHref: "index.html",
           links: NAV.map(function (l) { return { label: l.label, href: l.href, active: l.key === p.active }; }),
           cta: { label: "Start a conversation", href: "contact.html" }
         })),
       h("main", { id: "top" }, p.children),
       h(G.Footer, {
-        logoSrc: LOGO,
         blurb: "Media planning and buying for public affairs and PR agencies, businesses, trade groups and nonprofits.",
         columns: [
           { title: "Services", links: [{ label: "Audience research", href: "services.html" }, { label: "Planning and buying", href: "services.html" }, { label: "Measurement and lift", href: "services.html" }, { label: "Channels", href: "services.html#channels" }] },
@@ -68,20 +66,19 @@
 
   var NOTE = [
     "Most people who read this page do what we used to do: take an issue someone cares about and work out how to get it heard. It's hard work, usually on a deadline, for a client who wants to know it worked.",
-    "We started gw | engage to make the media part of that job easier. We listen before we plan, we buy and watch every campaign ourselves, and we tell you plainly what moved and what didn't.",
+    "We started gw | engage to make the media part of that job easier. We listen before we plan, we buy and watch every program ourselves, and we tell you plainly what moved and what didn't.",
     "We work on issues, never candidates. If you're carrying one, we'd like to hear about it."
   ];
 
   function Signature() {
     return FOUNDER.name
       ? h("p", { className: "note-sig" }, h("strong", null, FOUNDER.name), FOUNDER.title ? h("span", null, FOUNDER.title) : null)
-      : h("p", { className: "note-sig" }, h("strong", null, "The ", h("span", { className: "brand-name" }, "gw | engage"), " team"));
+      : h("p", { className: "note-sig" }, h("strong", null, "The ", h("span", { className: "gwe-brand-name" }, "gw | engage"), " team"));
   }
 
   function FounderNote(p) {
     var paras = p && p.short ? [NOTE[1]] : NOTE;
     return h("figure", { className: "note" + (p && p.short ? " note-short" : "") },
-      h("span", { className: "note-mark", "aria-hidden": "true" }),
       h("blockquote", null, paras.map(function (t, i) { return h("p", { key: i }, t); })),
       h("figcaption", null, h(Signature)),
       p && p.short ? h(G.TextLink, { href: "about.html" }, "Read the full note") : null);
@@ -111,7 +108,6 @@
   /* ---- Free 2028 early-state briefing (give first) ----------------------- */
   function BriefingPanel(p) {
     return h("aside", { className: "briefing", "aria-label": "Free 2028 early-state briefing" },
-      h("div", { className: "briefing-art", "aria-hidden": "true" }, h(Lattice, { variant: "influence", cols: 7, rows: 6 })),
       h("div", { className: "briefing-copy" },
         h("span", { className: "briefing-k" }, "Free, no strings"),
         h("h2", null, (p && p.title) || "The 2028 early-state briefing"),
@@ -121,155 +117,116 @@
           p && p.more ? h(G.TextLink, { href: p.more.href }, p.more.label) : null)));
   }
 
-  /* ---- Diamond lattice illustrations ------------------------------------
-     The diamond from the mark, repeated on a staggered grid. Each variant
-     is a still picture of one idea. Colors come from the design tokens. */
-  var PX = 28, PY = 17, DW = 22, DH = 13;
-  var FILL = { navy: "var(--navy)", green: "var(--green)", teal: "var(--teal)", sage: "var(--sage)", lime: "var(--lime)", mist: "var(--mist)" };
-
-  function hash(c, r, s) { return Math.abs(Math.sin(c * 12.9898 + r * 78.233 + (s || 0) * 3.7) * 43758.5453) % 1; }
-  function mixed(c, r, s) { var k = hash(c, r, s + 9); return k < 0.45 ? "navy" : k < 0.7 ? "green" : k < 0.88 ? "teal" : "sage"; }
-
-  /* Each variant returns null (outline) or a fill name for a cell */
-  var VARIANTS = {
-    /* Reach: a wide, nearly solid field */
-    reach: function (x, y, c, r, W, H) {
-      var dx = (x - W / 2) / (W / 2), dy = (y - H / 2) / (H / 2), d = Math.sqrt(dx * dx * 0.8 + dy * dy);
-      return d < 0.95 && hash(c, r, 1) > 0.12 ? mixed(c, r, 1) : null;
-    },
-    /* Influence: a few points with rings spreading out from them */
-    influence: function (x, y, c, r, W, H) {
-      var pts = [[0.28, 0.32], [0.7, 0.6], [0.4, 0.8]], best = 9;
-      pts.forEach(function (pt) { var dx = (x - pt[0] * W) / PX, dy = (y - pt[1] * H) / PY; best = Math.min(best, Math.sqrt(dx * dx + dy * dy)); });
-      return best < 0.6 ? "navy" : best < 1.6 ? "green" : best < 2.6 ? "mist" : null;
-    },
-    /* Persuasion: fill builds along a diagonal, outline to solid */
-    persuasion: function (x, y, c, r, W, H) {
-      var t = (x / W) * 0.75 + (1 - y / H) * 0.25;
-      var k = hash(c, r, 3);
-      if (k > Math.pow(t, 1.6) * 1.1) return null;
-      return t > 0.72 ? "navy" : t > 0.5 ? "green" : t > 0.32 ? "teal" : "mist";
-    },
-    /* Selection: a scattered segment picked out of a crowd */
-    select: function (x, y, c, r) {
-      var s = Math.sin(c * 0.42 + 1.1) + Math.sin(r * 0.55 + 2.3) + Math.sin((c - r) * 0.23 + 0.4);
-      return s > 1.45 ? mixed(c, r, 4) : null;
-    },
-    /* Columns: steady, structured coverage across screens */
-    columns: function (x, y, c, r) {
-      var band = c % 4;
-      if (band === 3) return null;
-      return hash(c, r, 5) < 0.55 + 0.12 * band ? ["navy", "green", "teal"][band] : null;
-    },
-    /* Cluster: a compact group, settled and sure */
-    cluster: function (x, y, c, r, W, H) {
-      var dx = (x - W * 0.62) / PX, dy = (y - H * 0.5) / PY, d = Math.abs(dx) + Math.abs(dy) * 1.1;
-      return d < 2.2 ? "navy" : d < 3.6 ? (hash(c, r, 6) < 0.6 ? "green" : "teal") : d < 4.6 && hash(c, r, 7) < 0.5 ? "sage" : null;
-    }
+  /* ---- Photography ---------------------------------------------------
+     Real photos of people (design guide: at least one per page). Each slot
+     shows a labeled placeholder until a licensed photo is added: set src,
+     alt and credit. Natural color, cool grade, no tint over faces. */
+  var PHOTOS = {
+    "town-hall": { src: "assets/photos/community-meeting-seattle.jpg", w: 1066, h: 1600, pos: "50% 30%",
+      alt: "A woman in a patterned head wrap smiles and claps in the audience at a community meeting.",
+      credit: "Beniam / Pexels", creditHref: "https://www.pexels.com/photo/engaged-audience-member-clapping-at-event-30989509/" },
+    "microphone": { src: "assets/photos/question-at-the-mic.jpg", w: 1600, h: 1065, pos: "74% 40%",
+      alt: "A woman stands in a seated audience and asks a question into a microphone.",
+      credit: "Wonderlane / Unsplash", creditHref: "https://unsplash.com/photos/AwhZjiqNt1U" },
+    "hearing": { src: "assets/photos/notes-at-the-table-seattle.jpg", w: 1280, h: 1600, pos: "50% 40%",
+      alt: "A woman in a blazer takes notes at a long table during a meeting.",
+      credit: "Beniam / Pexels", creditHref: "https://www.pexels.com/photo/businesswoman-taking-notes-at-a-conference-37679772/" },
+    "team": { src: "assets/photos/team-meeting.jpg", w: 1600, h: 1067, pos: "50% 50%",
+      alt: "A small team works through a plan around a sunlit wooden table.",
+      credit: "Dylan Gillis / Unsplash", creditHref: "https://unsplash.com/photos/people-sitting-on-chair-in-front-of-table-while-holding-pens-during-daytime-KdeqA3aTnBY" },
+    "neighbors": { src: "assets/photos/block-party-brooklyn.jpg", w: 1600, h: 936, pos: "50% 50%",
+      alt: "Neighbors watch a girl jump double-dutch at a summer block party.",
+      credit: "Shabazz Stuart / Pexels", creditHref: "https://www.pexels.com/photo/vibrant-brooklyn-block-party-on-summer-day-32788612/" },
+    "street": { src: "assets/photos/neighbors-chicago.jpg", w: 1600, h: 1067, pos: "50% 50%",
+      alt: "A group of women walk together down a sunny, tree-lined neighborhood street.",
+      credit: "Quang Vuong / Pexels", creditHref: "https://www.pexels.com/photo/women-walking-on-a-street-25853884/" }
   };
 
-  function Lattice(p) {
-    var cols = p.cols || 10, rows = p.rows || 11, pick = VARIANTS[p.variant] || VARIANTS.select;
-    var W = (cols - 1) * PX + PX / 2 + DW + 2, H = (rows - 1) * PY + DH + 2;
-    var shapes = [];
-    for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
-      var x = 1 + DW / 2 + c * PX + (r % 2 ? PX / 2 : 0), y = 1 + DH / 2 + r * PY;
-      var f = pick(x, y, c, r, W, H);
-      if (f && p.onDark && f === "navy") f = "mist";
-      var s = f ? 1 : 0.92;
-      var d = "M" + (x - DW / 2 * s) + " " + y + "L" + x + " " + (y - DH / 2 * s) + "L" + (x + DW / 2 * s) + " " + y + "L" + x + " " + (y + DH / 2 * s) + "Z";
-      shapes.push(h("path", { key: r + "-" + c, d: d, style: f ? { fill: FILL[f] } : { fill: "none", stroke: p.onDark ? "rgba(255,255,255,.28)" : "var(--line)", strokeWidth: 1 } }));
+
+  function Photo(p) {
+    var x = PHOTOS[p.id] || {};
+    var cls = "photo" + (p.className ? " " + p.className : "");
+    if (!x.src) {
+      return h("figure", { className: cls + " photo-pending", style: p.ratio ? { aspectRatio: p.ratio } : null },
+        h("div", { className: "photo-ph", role: "img", "aria-label": "Photo to come: " + x.brief },
+          h(G.Icon, { name: "users", size: 28 }),
+          h("span", null, "Photo to come"),
+          h("small", null, x.brief)));
     }
-    return h("svg", { className: "lattice", viewBox: "0 0 " + W + " " + H, role: p.label ? "img" : undefined, "aria-label": p.label, "aria-hidden": p.label ? undefined : "true" }, shapes);
+    return h("figure", { className: cls },
+      h("img", { src: x.src, alt: x.alt || "", loading: p.eager ? "eager" : "lazy", decoding: "async", style: Object.assign({ objectPosition: x.pos || "50% 50%" }, p.ratio ? { aspectRatio: p.ratio } : null), width: x.w, height: x.h }),
+      x.credit ? h("figcaption", { className: "photo-credit" }, "Photo: ", x.creditHref ? h("a", { href: x.creditHref, rel: "noopener" }, x.credit) : x.credit) : null);
   }
 
-  /* ---- Hero visual: finding the audience (animated canvas) --------------
-     A lattice of diamonds stands for a crowd. Every few seconds a sweep
-     passes left to right and picks out a new segment in brand colors.
-     With reduced motion it shows one still frame. */
-  function AudienceField(p) {
-    var ref = React.useRef(null);
+  /* Photo beside a solid navy panel (the guide's rule for text near photos) */
+  function PhotoFeature(p) {
+    return h("section", { className: "photo-feature", "aria-label": p.label || p.title },
+      h(Photo, { id: p.photo, className: "photo-feature-img", ratio: "4 / 3" }),
+      h("div", { className: "photo-feature-panel" },
+        p.eyebrow ? h(G.Eyebrow, { inverse: true }, p.eyebrow) : null,
+        h("h2", null, p.title),
+        p.body ? h("p", null, p.body) : null,
+        p.action ? h(G.TextLink, { href: p.action.href, inverse: true }, p.action.label) : null));
+  }
+
+  /* ---- Senate seat chart (hero) ----------------------------------------
+     The U.S. Senate before and after the November 2026 midterms, by caucus.
+     Deliberately neutral: no party names or party colors. Figures verified
+     against NBC News and Wikipedia results as of Dec. 11, 2026 (two
+     independents counted with the caucus they join). Recheck before launch. */
+  var SENATE = { seats: 100, majority: 51, gainedBefore: 47, flipped: 9, source: "Source: NBC News and Wikipedia results as of Dec. 11, 2026. Caucus totals; two independents counted with the caucus they join." };
+
+  function seatLayout(n) {
+    var rows = 6, r0 = 70, r1 = 180, radii = [], total = 0, i, j;
+    for (i = 0; i < rows; i++) { radii.push(r0 + (r1 - r0) * i / (rows - 1)); total += radii[i]; }
+    var counts = radii.map(function (r) { return Math.round(n * r / total); });
+    var diff = n - counts.reduce(function (a, b) { return a + b; }, 0);
+    counts[rows - 1] += diff;
+    var seats = [];
+    for (i = 0; i < rows; i++) for (j = 0; j < counts[i]; j++) {
+      var a = Math.PI - Math.PI * (j + 0.5) / counts[i];
+      seats.push({ a: a, x: 200 + radii[i] * Math.cos(a), y: 196 - radii[i] * Math.sin(a) });
+    }
+    seats.sort(function (s1, s2) { return s2.a - s1.a; });
+    return seats;
+  }
+
+  function SeatChart() {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var st = useState(reduce ? "after" : "before"), view = st[0], setView = st[1];
+    var seats = React.useMemo(function () { return seatLayout(SENATE.seats); }, []);
     React.useEffect(function () {
-      var canvas = ref.current, ctx = canvas.getContext("2d");
-      var css = getComputedStyle(document.documentElement);
-      function tok(n) { return css.getPropertyValue("--" + n).trim(); }
-      var palette = [tok("navy"), tok("green"), tok("teal"), tok("navy"), tok("sage"), tok("green"), tok("navy")];
-      var outline = tok("line");
-      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var CYCLE = 5600, SWEEP = 1500;
-      var W = 0, H = 0, cells = [], seeds = [], sweepStart = 0, raf = 0, visible = true, alive = true;
-
-      function newSeeds() { seeds = [0, 1, 2, 3].map(function () { return Math.random() * Math.PI * 2; }); }
-      function score(c) { return Math.sin(c.col * 0.42 + seeds[0]) + Math.sin(c.row * 0.55 + seeds[1]) + Math.sin((c.col - c.row) * 0.23 + seeds[2]); }
-      function shade(c) {
-        var k = Math.abs(Math.sin(c.col * 7.13 + c.row * 3.71 + seeds[3]) * 9301.7) % 1;
-        return k < 0.45 ? 0 : k < 0.7 ? 1 : k < 0.88 ? 2 : 4;
-      }
-      function retarget(immediate) {
-        cells.forEach(function (c) {
-          c.next = score(c) > 1.5 ? 1 : 0;
-          c.nextColor = shade(c);
-          c.delay = (c.x / W) * SWEEP + c.jitter * 320;
-          if (immediate) { c.target = c.v = c.next; c.color = c.nextColor; }
-        });
-      }
-      function layout() {
-        var r = canvas.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
-        W = r.width; H = r.height;
-        canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        var cols = Math.max(1, Math.floor((W - DW - PX / 2) / PX) + 1), rows = Math.max(1, Math.floor((H - DH) / PY) + 1);
-        var ox = (W - ((cols - 1) * PX + PX / 2)) / 2, oy = (H - (rows - 1) * PY) / 2;
-        cells = [];
-        for (var row = 0; row < rows; row++) for (var col = 0; col < cols; col++) {
-          cells.push({ col: col, row: row, x: ox + col * PX + (row % 2 ? PX / 2 : 0), y: oy + row * PY,
-            jitter: (Math.sin(col * 12.9898 + row * 78.233) * 43758.5453) % 1 * 0.5 + 0.5, v: 0, target: 0, color: 0 });
-        }
-        retarget(true);
-      }
-      function diamond(x, y, s) {
-        ctx.beginPath();
-        ctx.moveTo(x - DW / 2 * s, y); ctx.lineTo(x, y - DH / 2 * s);
-        ctx.lineTo(x + DW / 2 * s, y); ctx.lineTo(x, y + DH / 2 * s); ctx.closePath();
-      }
-      function draw() {
-        ctx.clearRect(0, 0, W, H);
-        ctx.lineWidth = 1; ctx.strokeStyle = outline;
-        cells.forEach(function (c) {
-          if (c.v < 0.98) { ctx.globalAlpha = 1 - c.v; diamond(c.x, c.y, 0.92); ctx.stroke(); }
-          if (c.v > 0.02) { ctx.globalAlpha = c.v; ctx.fillStyle = palette[c.color]; diamond(c.x, c.y, 0.55 + 0.45 * c.v); ctx.fill(); }
-        });
-        ctx.globalAlpha = 1;
-      }
-      function frame(now) {
-        if (!alive) return;
-        if (!sweepStart) sweepStart = now;
-        if (now - sweepStart > CYCLE) { newSeeds(); retarget(false); sweepStart = now; }
-        var t = now - sweepStart;
-        cells.forEach(function (c) {
-          if (t > c.delay && c.target !== c.next) { c.target = c.next; if (c.next) c.color = c.nextColor; }
-          c.v += (c.target - c.v) * 0.085;
-        });
-        draw();
-        raf = visible ? requestAnimationFrame(frame) : 0;
-      }
-
-      newSeeds(); layout(); draw();
-      var ro = new ResizeObserver(function () { layout(); draw(); });
-      ro.observe(canvas);
-      var io = null;
-      if (!reduce) {
-        io = new IntersectionObserver(function (entries) {
-          visible = entries[0].isIntersecting;
-          if (visible && !raf) raf = requestAnimationFrame(frame);
-        });
-        io.observe(canvas);
-      }
-      return function () { alive = false; cancelAnimationFrame(raf); ro.disconnect(); if (io) io.disconnect(); };
+      if (reduce) return;
+      var t = setTimeout(function () { setView("after"); }, 1200);
+      return function () { clearTimeout(t); };
     }, []);
-    return h("figure", { className: "audience" },
-      h("canvas", { ref: ref, role: "img", "aria-label": "A field of outlined diamonds. A sweep passes across it and picks out a group of them in brand colors, standing for the right audience found in a crowd." }),
-      p && p.caption ? h("figcaption", null, p.caption) : null);
+    var g = SENATE.gainedBefore, f = SENATE.flipped;
+    var after = view === "after";
+    function kind(i) { return i < g ? "gain" : i < g + f ? (after ? "flip" : "lost") : "lost"; }
+    var left = after ? g + f : g, right = SENATE.seats - left;
+    var label = after
+      ? "Seat chart of the U.S. Senate after the November 2026 midterms: " + left + " seats for the caucus that gained the majority, including " + f + " seats that changed hands, and " + right + " for the other caucus."
+      : "Seat chart of the U.S. Senate before the November 2026 midterms: " + right + " seats for the majority caucus and " + left + " for the other caucus.";
+    return h("figure", { className: "seats" },
+      h("div", { className: "seats-head" },
+        h("p", { className: "seats-title" }, "U.S. Senate, before and after November 2026"),
+        h("div", { className: "seats-toggle", role: "group", "aria-label": "Show the Senate" },
+          h("button", { type: "button", "aria-pressed": !after, onClick: function () { setView("before"); } }, "Before"),
+          h("button", { type: "button", "aria-pressed": after, onClick: function () { setView("after"); } }, "After"))),
+      h("svg", { viewBox: "0 0 400 210", role: "img", "aria-label": label, className: "seats-svg" },
+        seats.map(function (s, i) {
+          var k = kind(i);
+          return h("circle", { key: i, cx: s.x.toFixed(1), cy: s.y.toFixed(1), r: 7.4, className: "seat seat-" + k, style: k === "flip" ? { transitionDelay: ((i - g) * 70) + "ms" } : null });
+        }),
+        h("line", { x1: 200, y1: 6, x2: 200, y2: 118, className: "seats-mid" }),
+        h("text", { x: 200, y: 190, textAnchor: "middle", className: "seats-count" }, after ? left + " – " + right : right + " – " + left)),
+      h("ul", { className: "seats-key" },
+        h("li", null, h("span", { className: "sw sw-gain" }), "Caucus that gained the majority"),
+        h("li", null, h("span", { className: "sw sw-flip" }), f + " seats that changed hands"),
+        h("li", null, h("span", { className: "sw sw-lost" }), "Caucus that lost the majority")),
+      h("figcaption", null,
+        h("p", null, "Control of both chambers changed in November. New majorities bring new committee chairs, new priorities and new members to brief."),
+        h("p", { className: "seats-source" }, SENATE.source, " The dashed line marks the ", SENATE.majority, "-seat majority.")));
   }
 
   /* ---- Lead submission -------------------------------------------------
@@ -294,7 +251,7 @@
     });
   }
 
-  var INQUIRY_TYPES = ["2028 early-state briefing", "Primary Suite (2028 primaries)", "Public affairs campaign", "PR initiative", "Corporate reputation", "Nonprofit or association campaign", "Not sure yet"];
+  var INQUIRY_TYPES = ["2028 early-state briefing", "Primary Suite (2028 primaries)", "Public affairs program", "PR initiative", "Corporate reputation", "Nonprofit or association initiative", "Not sure yet"];
   var EMPTY = { name: "", organization: "", email: "", inquiryType: "", message: "" };
 
   function initialValues() {
@@ -412,5 +369,5 @@
 
   function render(el) { ReactDOM.createRoot(document.getElementById("root")).render(el); }
 
-  window.Site = { h: h, G: G, Shell: Shell, Band: Band, PageIntro: PageIntro, ClosingCTA: ClosingCTA, Lattice: Lattice, AudienceField: AudienceField, ContactForm: ContactForm, PartnerStrip: PartnerStrip, FounderNote: FounderNote, ProofBand: ProofBand, BriefingPanel: BriefingPanel, render: render };
+  window.Site = { h: h, G: G, Shell: Shell, Band: Band, PageIntro: PageIntro, ClosingCTA: ClosingCTA, Photo: Photo, PhotoFeature: PhotoFeature, SeatChart: SeatChart, ContactForm: ContactForm, PartnerStrip: PartnerStrip, FounderNote: FounderNote, ProofBand: ProofBand, BriefingPanel: BriefingPanel, render: render };
 })();

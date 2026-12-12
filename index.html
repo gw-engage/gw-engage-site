@@ -1,12 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
-<title>gw | engage</title>
 <meta charset="utf-8">
+<title>gw | engage · Paid media for public affairs and PR</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="gw | engage is a media planning and buying partner for public affairs and PR agencies, businesses, trade groups and nonprofits.">
+<meta name="description" content="gw | engage plans and buys paid media for public affairs and PR agencies, businesses, trade groups and nonprofits.">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="bundle.css">
 <link rel="stylesheet" href="site.css">
 </head>
@@ -21,16 +26,15 @@
 <script>
 (function () {
   var S = window.Site, h = S.h, G = S.G;
-
   var pillars = [
     { k: "Before we buy", title: "Finding your audience", body: "Polling, research and our own survey data tell us who matters for your issue and where they spend their time." },
     { k: "While it runs", title: "Planning and buying", body: "One plan across every screen, bought by our own team and checked every day." },
     { k: "Every week", title: "Showing what changed", body: "Surveys measure what moved, and a plain-language report lands in your inbox, ready to forward." }
   ];
   var products = [
-    { variant: "reach", name: "Primary Impact", tag: "Maximum reach, when it matters most.", href: "primary-suite.html#impact" },
-    { variant: "influence", name: "Primary Influence", tag: "Reach the people who move issues.", href: "primary-suite.html#influence" },
-    { variant: "persuasion", name: "Primary Persuasion", tag: "Change the conversation, and prove it.", href: "primary-suite.html#persuasion" }
+    { name: "Primary Impact", tag: "Broad-audience reach and frequency", href: "primary-suite.html#impact" },
+    { name: "Primary Influence", tag: "Decision-maker targeting", href: "primary-suite.html#influence" },
+    { name: "Primary Persuasion", tag: "Opinion change, measured with surveys", href: "primary-suite.html#persuasion" }
   ];
   var who = [
     { icon: "users", title: "Agencies and consultants", body: "Public affairs and PR firms. Most of our work is with you.", core: true },
@@ -55,7 +59,16 @@
           body: "You know the issue and the message. We find the people who need to hear it, using our own survey data and custom AI models, buy the media, and show you what changed.",
           primary: { label: "Start a conversation", href: "contact.html" },
           secondary: { label: "Get the 2028 briefing", href: "contact.html?topic=briefing" },
-          aside: h(S.AudienceField, { caption: "Our survey data and custom AI models pick out the people worth reaching." })
+          aside: h(S.SeatChart)
+        })),
+
+      h(S.Band, { label: "Who we reach", tight: false },
+        h(S.PhotoFeature, {
+          photo: "town-hall",
+          eyebrow: "A new Congress, a new audience",
+          title: "Every new majority brings new people to reach.",
+          body: "New chairs, new members and new staff will set the agenda in 2027. So will the constituents, advocates and local leaders they listen to. We help you reach both.",
+          action: { label: "How we find the right audience", href: "services.html" }
         })),
 
       h(S.Band, { label: "What we do" },
@@ -81,7 +94,6 @@
           h("ul", { className: "prod-links" }, products.map(function (p) {
             return h("li", { key: p.name },
               h("a", { href: p.href },
-                h("span", { className: "prod-art", "aria-hidden": "true" }, h(S.Lattice, { variant: p.variant, cols: 6, rows: 5, onDark: true })),
                 h("span", null, h("span", { className: "prod-name" }, p.name), h("span", { className: "prod-tag" }, p.tag)),
                 h(G.Icon, { name: "arrow-right" })));
           })))),
@@ -110,7 +122,6 @@
       h(S.ClosingCTA, { tight: true }));
   }
   S.render(h(Home));
-
 })();
 </script>
 </body>

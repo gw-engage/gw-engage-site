@@ -1,12 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
-<title>Primary Suite · gw | engage</title>
 <meta charset="utf-8">
+<title>Primary Suite · gw | engage paid media</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="The Primary Suite helps you reach the most engaged people in the early 2028 primary states, using our own survey data and custom AI models.">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="bundle.css">
 <link rel="stylesheet" href="site.css">
 </head>
@@ -21,7 +26,6 @@
 <script>
 (function () {
   var S = window.Site, h = S.h, G = S.G;
-
   var flow = [
     { k: "Seed", title: "Start with a known audience", body: "A seed audience gives the model its first examples to learn from." },
     { k: "Survey", title: "Ask real people", body: "We survey people through a large national research panel to learn who cares about the issue and how they see it." },
@@ -31,21 +35,18 @@
   ];
 
   var products = [
-    { id: "impact", variant: "reach", eyebrow: "Optimizes for reach", title: "Primary Impact", tagline: "Maximum reach, when it matters most.",
+    { id: "impact", eyebrow: "Broad-audience reach and frequency", title: "Primary Impact", tagline: "Maximum reach, when it matters most.",
       body: "Make your issue hard to miss in an early primary state. Surveys confirm who plans to take part in the 2028 primaries, and the model bids for that audience across digital media.",
       spec: [["Signal", "Survey-confirmed intent to take part in the 2028 primaries"], ["Model", "Learns from survey answers and extends reach beyond the seed audience"], ["Bidding", "Maximizes verified reach and frequency at the most efficient cost"]],
-      best: "Awareness at scale, in the state that matters.",
-      label: "A wide field of diamonds, nearly all filled in, standing for broad reach." },
-    { id: "influence", variant: "influence", eyebrow: "Optimizes for influence", title: "Primary Influence", tagline: "Reach the people who move issues.",
+      best: "Awareness at scale, in the state that matters." },
+    { id: "influence", eyebrow: "Decision-maker targeting", title: "Primary Influence", tagline: "Reach the people who move issues.",
       body: "Early in a cycle, a relatively small group of engaged people decides what gets talked about. Primary Influence starts from audiences scored for likely influence, then weights the buy toward the people with the most pull.",
       spec: [["Signal", "Seed audiences scored for likely influence, based on profession, education, and civic and philanthropic engagement"], ["Model", "The Primary Influence Score, which lives inside the model, never on anyone's record"], ["Bidding", "Spend concentrates where influence is highest"]],
-      best: "Precision over volume, when influence is the goal.",
-      label: "A few filled diamonds with rings of color spreading out from each, standing for influence." },
-    { id: "persuasion", variant: "persuasion", eyebrow: "Optimizes for persuasion", title: "Primary Persuasion", tagline: "Change the conversation, and prove it.",
+      best: "Precision over volume, when influence is the goal." },
+    { id: "persuasion", eyebrow: "Opinion change, measured with surveys", title: "Primary Persuasion", tagline: "Change the conversation, and prove it.",
       body: "Primary Persuasion predicts who is open to moving on your issue, buys toward them, and measures how far opinion actually moved.",
       spec: [["Signal", "Demographic, psychographic and behavioral data, online and offline"], ["Model", "The Persuasion Score, trained on survey-measured lift"], ["Bidding", "Bids up impressions likely to reach people open to moving"]],
-      best: "Shifting sentiment on an issue, with the lift to show for it.",
-      label: "Diamonds that fill in more densely from left to right, standing for opinion shifting." }
+      best: "Shifting sentiment on an issue, with the lift to show for it." }
   ];
 
   var contrast = [
@@ -65,16 +66,16 @@
 
   function Feature(p) {
     return h("article", { id: p.id, className: "feature" + (p.flip ? " flip" : "") },
-      h("div", { className: "feature-art" }, h(S.Lattice, { variant: p.variant, cols: 10, rows: 11, label: p.label })),
       h("div", { className: "feature-copy" },
         h(G.Eyebrow, null, p.eyebrow),
         h("h3", null, p.title),
         h("p", { className: "tagline" }, p.tagline),
         h("p", null, p.body),
+        h("p", { className: "best-for" }, h("span", null, "Best for "), p.best)),
+      h("div", { className: "feature-spec" },
         h("dl", { className: "spec" }, p.spec.map(function (r) {
           return h("div", { key: r[0], className: "spec-row" }, h("dt", null, r[0]), h("dd", null, r[1]));
-        })),
-        h("p", { className: "best-for" }, h("span", null, "Best for "), p.best)));
+        }))));
   }
 
   function Suite() {
@@ -87,7 +88,7 @@
         actions: h("div", { className: "gwe-actions" },
           h(G.Button, { href: "contact.html?topic=suite", size: "lg", icon: "arrow-right" }, "Talk to us about 2028"),
           h(G.Button, { href: "contact.html?topic=briefing", size: "lg", variant: "secondary" }, "Get the free briefing")),
-        aside: h(S.Lattice, { variant: "select", cols: 10, rows: 12, label: "A field of diamonds with a scattered group filled in, standing for an audience picked out of a crowd." })
+        aside: h(S.Photo, { id: "microphone", eager: true })
       }),
 
       h(S.Band, { id: "how", alt: true, label: "How it works" },
@@ -99,7 +100,7 @@
             h("h3", null, f.title),
             h("p", null, f.body));
         })),
-        h("div", { className: "flow-loop" }, h(G.Icon, { name: "arrow-left", size: 20 }), "What we learn goes back into the model, so it keeps improving while the campaign runs.")),
+        h("div", { className: "flow-loop" }, h(G.Icon, { name: "arrow-left", size: 20 }), "What we learn goes back into the model, so it keeps improving while the program runs.")),
 
       h(S.Band, { label: "Three products" },
         h(G.SectionHeader, { title: "Three ways to use it", body: "Each one is tuned for a different goal. Tell us what you're after and we'll help you pick." }),
@@ -122,12 +123,19 @@
                 return h("tr", { key: r[0] }, h("th", { scope: "row" }, r[0]), h("td", null, r[1]), h("td", { className: "is-ours" }, r[2]));
               })))))),
 
+      h(S.Band, { label: "Who you'll reach" },
+        h(S.PhotoFeature, {
+          photo: "neighbors",
+          eyebrow: "Who you'll reach",
+          title: "The people the early states listen to.",
+          body: "Local leaders, engaged residents, and the people who show up and ask questions. Those are the people we look for, and the ones your issue needs."
+        })),
+
       h(S.Band, { label: "Free 2028 early-state briefing", tight: true }, h(S.BriefingPanel)),
 
       h(S.ClosingCTA, { tight: true, href: "contact.html?topic=suite", title: "Planning for 2028?", body: "Tell us the issue and the states you care about. Early-state inventory fills up as the primaries get close, so the sooner we talk, the more room you'll have." }));
   }
   S.render(h(Suite));
-
 })();
 </script>
 </body>

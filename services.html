@@ -1,12 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
-<title>Services · gw | engage</title>
 <meta charset="utf-8">
+<title>Services · gw | engage paid media</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Research, planning, buying, measurement and reporting: everything between your message and the people who need it.">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="bundle.css">
 <link rel="stylesheet" href="site.css">
 </head>
@@ -21,18 +26,17 @@
 <script>
 (function () {
   var S = window.Site, h = S.h, G = S.G;
-
   var services = [
     { title: "Audience research", body: "Polling, online focus groups and analytics tell us where your audience spends time and what reaches them." },
     { title: "Cross-screen planning", body: "One plan across every screen, built on Nielsen and comScore data, with our reasoning written down." },
-    { title: "In-house buying", body: "Our own team buys across several DSPs with preferred supply, and checks every campaign daily." },
-    { title: "Measurement and lift", body: "ACR data shows what ran. Surveys of people who did and didn't see the ads show what changed." },
+    { title: "In-house buying", body: "Our own team buys across several major buying platforms with preferred inventory, and checks every program daily." },
+    { title: "Measurement and lift", body: "TV viewing data shows what ran. Surveys of people who did and didn't see the ads show what changed." },
     { title: "Weekly reporting", body: "A plain-language report every week that you can forward to clients, funders and partners." },
     { title: "Agency partnership", body: "We work as an extension of your media team: shaping the plan with you and answering digital questions as they come up." }
   ];
   var channels = [
-    { icon: "tv", title: "Connected and linear TV", body: "Premium publishers, live sports and addressable CTV." },
-    { icon: "smartphone", title: "YouTube", body: "On TV screens as part of a CTV buy, or on every device." },
+    { icon: "tv", title: "Connected and linear TV", body: "Premium publishers, live sports and household-level streaming TV." },
+    { icon: "smartphone", title: "YouTube", body: "On TV screens as part of a streaming buy, or on every device." },
     { icon: "globe", title: "Online video", body: "Programmatic and direct, brand-safe, with frequency in balance." },
     { icon: "audio", title: "Audio", body: "Streaming radio, music, podcasts and local stations." },
     { icon: "article", title: "Display and mobile", body: "Viewable display and high-attention mobile formats." },
@@ -48,7 +52,7 @@
         lead: "Everything between your message",
         title: "and the people who need it.",
         body: "You bring the strategy, message and creative. We take care of research, planning, buying, measurement and reporting. Use all of it, or just the part you need.",
-        aside: h(S.Lattice, { variant: "columns", cols: 10, rows: 12, label: "Diamonds arranged in orderly colored columns, standing for structured coverage across screens." })
+        aside: h(S.Photo, { id: "team", eager: true })
       }),
 
       h(S.Band, { label: "What we do" },
@@ -76,7 +80,6 @@
       h(S.ClosingCTA, null));
   }
   S.render(h(Services));
-
 })();
 </script>
 </body>

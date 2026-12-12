@@ -1,12 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
-<title>Contact · gw | engage</title>
 <meta charset="utf-8">
+<title>Start a conversation · gw | engage paid media</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Start a conversation with gw | engage.">
+<meta name="description" content="Tell gw | engage what you&#x27;re working on.">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="bundle.css">
 <link rel="stylesheet" href="site.css">
 </head>
@@ -21,7 +26,6 @@
 <script>
 (function () {
   var S = window.Site, h = S.h, G = S.G;
-
   function Contact() {
     return h(S.Shell, { active: "contact" },
       h(S.Band, { label: "Start a conversation" },
@@ -32,11 +36,10 @@
             h("p", null, "Share the issue, who you need to reach and the timing. Someone from our planning team will get back to you with questions first, then a recommendation."),
             h("p", null, "Just want the 2028 early-state briefing? Choose it under “What can we help with” and we'll send it over."),
             h("p", null, "Working on something confidential? Keep it high-level here and we'll set up a call."),
-            h("div", { className: "contact-art", "aria-hidden": "true" }, h(S.Lattice, { variant: "select", cols: 9, rows: 6 }))),
+            h(S.Photo, { id: "street", className: "contact-photo" })),
           h(S.ContactForm))));
   }
   S.render(h(Contact));
-
 })();
 </script>
 </body>

@@ -1,12 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
-<title>Privacy notice · gw | engage</title>
 <meta charset="utf-8">
+<title>Privacy notice · gw | engage paid media</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="How gw | engage collects, uses and shares personal information, and the choices you have.">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="bundle.css">
 <link rel="stylesheet" href="site.css">
 </head>
@@ -21,13 +26,12 @@
 <script>
 (function () {
   var S = window.Site, h = S.h, G = S.G;
-
   function P() { return h.apply(null, ["p", null].concat([].slice.call(arguments))); }
   function UL(items) { return h("ul", null, items.map(function (x, i) { return h("li", { key: i }, x); })); }
   function B(t) { return h("strong", null, t); }
   function A(href, t) { return h("a", { href: href, rel: href.indexOf("http") === 0 ? "noopener" : null }, t); }
   function TBD(t) { return h("mark", { className: "tbd" }, t); }
-  var BRAND = h("span", { className: "brand-name" }, "gw | engage");
+  var BRAND = h("span", { className: "gwe-brand-name" }, "gw | engage");
 
   var toc = [
     ["short", "The short version"],
@@ -194,7 +198,6 @@
               P("Mail: ", BRAND, ", Attn: Privacy, ", TBD("[mailing address]"), "."))))));
   }
   S.render(h(Privacy));
-
 })();
 </script>
 </body>

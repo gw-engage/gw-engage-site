@@ -1,12 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
-<title>About · gw | engage</title>
 <meta charset="utf-8">
+<title>About · gw | engage paid media</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="gw | engage is a post-partisan media planning and buying partner.">
+<meta name="description" content="gw | engage is a post-partisan paid media team for public affairs and PR.">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="bundle.css">
 <link rel="stylesheet" href="site.css">
 </head>
@@ -21,7 +26,6 @@
 <script>
 (function () {
   var S = window.Site, h = S.h, G = S.G;
-
   var principles = [
     { icon: "diamond", title: "Issues, never candidates", body: "We work on issues and understanding. We don't run campaigns to elect anyone." },
     { icon: "layers", title: "Happy in the background", body: "A lot of our work runs under an agency's name. We're there to make you look good." },
@@ -42,11 +46,11 @@
   function About() {
     return h(S.Shell, { active: "about" },
       h(S.PageIntro, {
-        eyebrow: h(React.Fragment, null, "About ", h("span", { className: "brand-name" }, "gw | engage")),
+        eyebrow: h(React.Fragment, null, "About ", h("span", { className: "gwe-brand-name" }, "gw | engage")),
         lead: "We're media people",
         title: "who've sat where you sit.",
         body: "Our team includes former communications staff, government leaders and campaign professionals. We know what it's like to answer to a client, so we try to be the media partner we always wanted.",
-        aside: h(S.Lattice, { variant: "cluster", cols: 10, rows: 12, label: "A compact cluster of filled diamonds in a field of outlines, standing for a steady, focused team." })
+        aside: h(S.Photo, { id: "hearing", eager: true })
       }),
 
       h(S.Band, { label: "A note from us" }, h(S.FounderNote)),
@@ -70,7 +74,6 @@
       h(S.ClosingCTA, null));
   }
   S.render(h(About));
-
 })();
 </script>
 </body>
